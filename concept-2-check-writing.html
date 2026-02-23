@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 2: Check Writing - Linda's Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .check-example {
+            background: #fff;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .check-amount {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 10px 0;
+        }
+
+        .check-words {
+            font-size: 1.1em;
+            color: #2c3e50;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.15em;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        .rule-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .rule-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Why Write Numbers as Words?</h1>
+            <p>When you write a check, you write the amount <strong>TWO ways</strong>:</p>
+            
+            <div class="check-example">
+                <div class="check-amount">$135.50</div>
+                <div class="check-words">One hundred thirty-five and 50/100</div>
+            </div>
+
+            <p>Writing it in words prevents anyone from changing the amount!</p>
+            <p>This is an important real-world skill used in banking, business, and personal finance.</p>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>The Basic Pattern</h1>
+            <p>For whole dollars, write the number in words.</p>
+            
+            <div class="example-box">
+                <p><strong>Examples:</strong></p>
+                <ul>
+                    <li><strong>$25</strong> → Twenty-five</li>
+                    <li><strong>$100</strong> → One hundred</li>
+                    <li><strong>$1,450</strong> → One thousand, four hundred fifty</li>
+                </ul>
+            </div>
+
+            <p><strong>Notice:</strong> We use commas to separate thousands, but we write it as one continuous phrase.</p>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Adding Cents - Two Ways</h1>
+            
+            <div class="example-box">
+                <p><strong>Method 1:</strong> Use "and" then write cents as a fraction over 100</p>
+                <div class="check-example">
+                    <div class="check-amount">$135.50</div>
+                    <div class="check-words">One hundred thirty-five <strong>and 50/100</strong></div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Method 2:</strong> Use "and" then write cents in words</p>
+                <div class="check-example">
+                    <div class="check-amount">$94,495.36</div>
+                    <div class="check-words">Ninety-four thousand, four hundred ninety-five <strong>and thirty-six cents</strong></div>
+                </div>
+            </div>
+
+            <p>Both methods are correct! Method 1 is more common on checks.</p>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Important Rules</h1>
+            
+            <div class="rule-list">
+                <div class="rule-item">
+                    <strong>✓ DO:</strong> Start with a capital letter
+                </div>
+                <div class="rule-item">
+                    <strong>✓ DO:</strong> Use "and" only for the decimal point
+                </div>
+                <div class="rule-item">
+                    <strong>✓ DO:</strong> Write cents as a fraction (50/100) or in words
+                </div>
+                <div class="rule-item">
+                    <strong>✓ DO:</strong> Include cents even if it's 00/100
+                </div>
+                <div class="rule-item">
+                    <strong>✗ DON'T:</strong> Use "and" in the whole number part<br>
+                    <em>(NOT "one hundred and five" - just "one hundred five")</em>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Hyphen Rules</h1>
+            <p>Use hyphens for numbers 21-99 (except 30, 40, 50, etc.):</p>
+            
+            <div class="example-box">
+                <ul>
+                    <li><strong>23</strong> → twenty-<strong>three</strong></li>
+                    <li><strong>87</strong> → eighty-<strong>seven</strong></li>
+                    <li><strong>142</strong> → one hundred forty-<strong>two</strong> (no "and"!)</li>
+                    <li><strong>1,234</strong> → one thousand, two hundred thirty-<strong>four</strong></li>
+                </ul>
+            </div>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 1 (Answer Given) -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                Write <strong>$87.25</strong> in word form for a check.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Eighty-seven and 25/100</strong></p>
+                <div class="check-example">
+                    <div class="check-amount">$87.25</div>
+                    <div class="check-words">Eighty-seven and 25/100</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 2 (Answer Given) -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                Write <strong>$450.00</strong> in word form for a check.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Four hundred fifty and 00/100</strong></p>
+                <div class="check-example">
+                    <div class="check-amount">$450.00</div>
+                    <div class="check-words">Four hundred fifty and 00/100</div>
+                </div>
+                <p style="margin-top: 15px;"><em>Note: Even when there are no cents, we write "and 00/100"</em></p>
+            </div>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 3 (Answer Given) -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Practice Example 3</h1>
+            <div class="question">
+                Write <strong>$1,234.99</strong> in word form for a check.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: One thousand, two hundred thirty-four and 99/100</strong></p>
+                <div class="check-example">
+                    <div class="check-amount">$1,234.99</div>
+                    <div class="check-words">One thousand, two hundred thirty-four and 99/100</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 4 (Answer Given) -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 2: Writing Numbers in Word Form</div>
+            <h1>Practice Example 4</h1>
+            <div class="question">
+                Write <strong>$5,008.50</strong> in word form for a check.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Five thousand, eight and 50/100</strong></p>
+                <div class="check-example">
+                    <div class="check-amount">$5,008.50</div>
+                    <div class="check-words">Five thousand, eight and 50/100</div>
+                </div>
+                <p style="margin-top: 15px;"><em>Note: We don't say "zero hundred" - we skip straight to "eight"</em></p>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- QUESTION 1 (Multiple Choice) -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 2: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                Write <strong>$32.75</strong> in word form for a check.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', false)">A) Thirty two and seventy-five cents</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', true)">B) Thirty-two and 75/100</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'C', false)">C) Thirty-two dollars and 75/100</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'D', false)">D) Thirty-two point seventy-five</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Let's break down $32.75</strong>
+            </div>
+            <h2>Step by Step:</h2>
+            
+            <div class="example-box">
+                <p><strong>Step 1:</strong> Write the dollars in words: <strong>Thirty-two</strong></p>
+                <p style="margin-left: 20px;"><em>(Don't forget the hyphen!)</em></p>
+                
+                <p style="margin-top: 15px;"><strong>Step 2:</strong> Add "and" for the decimal point: <strong>Thirty-two and</strong></p>
+                
+                <p style="margin-top: 15px;"><strong>Step 3:</strong> Write cents as a fraction: <strong>Thirty-two and 75/100</strong></p>
+                
+                <p style="margin-top: 15px;">That's it! We don't write "dollars" or "point" on checks.</p>
+            </div>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q1 REMEDIATION 2 -->
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with guidance!</h2>
+            <div class="question">
+                Write <strong>$48.60</strong> in word form.
+            </div>
+
+            <div class="example-box">
+                <p>Here's what we need:</p>
+                <ul>
+                    <li>Dollars in words: Forty-eight</li>
+                    <li>Add "and": Forty-eight and</li>
+                    <li>Cents as fraction: ?</li>
+                </ul>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', true)">A) Forty-eight and 60/100</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', false)">B) Forty eight and 60/100</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'C', false)">C) Forty-eight and sixty cents</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 3 -->
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                Write <strong>$29.50</strong> in word form for a check.
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', false)">A) Twenty nine and 50/100</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', false)">B) Twenty-nine and fifty cents</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'C', true)">C) Twenty-nine and 50/100</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 (Fill in Blank) -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 2: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                Write <strong>$156.00</strong> in word form for a check.
+            </div>
+            <p>Type your answer below:</p>
+            <input type="text" id="q2-input" placeholder="One hundred fifty-six and 00/100">
+            <button onclick="checkTextAnswer('q2', 'one hundred fifty-six and 00/100')">Submit Answer</button>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Working with hundreds</strong>
+            </div>
+            
+            <p>For <strong>$156.00</strong>, let's build it piece by piece:</p>
+            
+            <div class="example-box">
+                <p><strong>156</strong> = One hundred fifty-six</p>
+                <ul>
+                    <li>We say "one hundred" (not "a hundred")</li>
+                    <li>Then "fifty-six" (with hyphen)</li>
+                    <li>No "and" until the decimal!</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Complete:</strong> One hundred fifty-six and 00/100</p>
+            </div>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q2 REMEDIATION 2 -->
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with support</h2>
+            <div class="question">
+                Write <strong>$234.00</strong> in word form.
+            </div>
+
+            <div class="example-box">
+                <p>Building blocks:</p>
+                <ul>
+                    <li>200 = Two hundred</li>
+                    <li>34 = thirty-four</li>
+                    <li>Together: Two hundred thirty-four</li>
+                    <li>Add cents: ?</li>
+                </ul>
+            </div>
+
+            <input type="text" id="q2-r2-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('q2-r2', 'two hundred thirty-four and 00/100')">Submit Answer</button>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 3 -->
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without help now!</h2>
+            <div class="question">
+                Write <strong>$478.00</strong> in word form for a check.
+            </div>
+
+            <input type="text" id="q2-r3-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('q2-r3', 'four hundred seventy-eight and 00/100')">Submit Answer</button>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 (Multiple Choice) -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 2: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                Write <strong>$1,050.25</strong> in word form for a check.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3', 'A', false)">A) One thousand and fifty and 25/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'B', true)">B) One thousand, fifty and 25/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'C', false)">C) One thousand, fifty and twenty-five cents</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'D', false)">D) Ten hundred fifty and 25/100</button>
+            </div>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Thousands are tricky!</strong>
+            </div>
+            
+            <p>For <strong>$1,050.25</strong>:</p>
+            
+            <div class="example-box">
+                <p><strong>1,000</strong> = One thousand</p>
+                <p><strong>50</strong> = fifty</p>
+                <p><strong>Together:</strong> One thousand, fifty (we use a comma, not "and")</p>
+                <p style="margin-top: 15px;"><strong>Remember:</strong> Save "and" for the decimal point only!</p>
+                <p style="margin-top: 15px;"><strong>Complete:</strong> One thousand, fifty and 25/100</p>
+            </div>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q3 REMEDIATION 2 -->
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with thousands</h2>
+            <div class="question">
+                Write <strong>$2,075.50</strong> in word form.
+            </div>
+
+            <div class="example-box">
+                <p>Parts:</p>
+                <ul>
+                    <li>2,000 = Two thousand</li>
+                    <li>75 = seventy-five</li>
+                    <li>Together: Two thousand, seventy-five and 50/100</li>
+                </ul>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'A', false)">A) Two thousand and seventy-five and 50/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'B', true)">B) Two thousand, seventy-five and 50/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'C', false)">C) Two thousand, seventy-five and fifty cents</button>
+            </div>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 3 -->
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>You've got this!</h2>
+            <div class="question">
+                Write <strong>$3,040.10</strong> in word form for a check.
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'A', true)">A) Three thousand, forty and 10/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'B', false)">B) Three thousand and forty and 10/100</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'C', false)">C) Three thousand, forty and ten cents</button>
+            </div>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 (Fill in Blank) -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 2: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                Write <strong>$5,678.90</strong> in word form for a check.
+            </div>
+            <input type="text" id="q4-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('q4', 'five thousand, six hundred seventy-eight and 90/100')">Submit Answer</button>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Bigger numbers, same pattern!</strong>
+            </div>
+            
+            <p>For <strong>$5,678.90</strong>:</p>
+            
+            <div class="example-box">
+                <p><strong>5,000</strong> = Five thousand</p>
+                <p><strong>600</strong> = six hundred</p>
+                <p><strong>78</strong> = seventy-eight</p>
+                <p style="margin-top: 15px;"><strong>Together:</strong> Five thousand, six hundred seventy-eight and 90/100</p>
+                <p style="margin-top: 15px;"><em>Notice: Commas separate thousands from hundreds, but no "and" in the whole number!</em></p>
+            </div>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q4 REMEDIATION 2 -->
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try building this one</h2>
+            <div class="question">
+                Write <strong>$4,329.15</strong> in word form.
+            </div>
+
+            <div class="example-box">
+                <p>Parts:</p>
+                <ul>
+                    <li>4,000 = Four thousand</li>
+                    <li>300 = three hundred</li>
+                    <li>29 = twenty-nine</li>
+                    <li>Together: ?</li>
+                </ul>
+            </div>
+
+            <input type="text" id="q4-r2-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('q4-r2', 'four thousand, three hundred twenty-nine and 15/100')">Submit Answer</button>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 3 -->
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                Write <strong>$7,842.65</strong> in word form for a check.
+            </div>
+
+            <input type="text" id="q4-r3-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('q4-r3', 'seven thousand, eight hundred forty-two and 65/100')">Submit Answer</button>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 (Multiple Choice) -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 2: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                Write <strong>$12,005.03</strong> in word form for a check.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', false)">A) Twelve thousand, five and 3/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', false)">B) Twelve thousand and five and 03/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'C', true)">C) Twelve thousand, five and 03/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'D', false)">D) Twelve thousand, five and three cents</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>When there are zeros in the middle</strong>
+            </div>
+            
+            <p>For <strong>$12,005.03</strong>:</p>
+            
+            <div class="example-box">
+                <p><strong>12,000</strong> = Twelve thousand</p>
+                <p><strong>005</strong> = five (we skip the zeros!)</p>
+                <p><strong>03 cents</strong> = 03/100 (we keep the leading zero in the fraction)</p>
+                <p style="margin-top: 15px;"><strong>Complete:</strong> Twelve thousand, five and 03/100</p>
+            </div>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q5 REMEDIATION 2 -->
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with zeros</h2>
+            <div class="question">
+                Write <strong>$20,008.07</strong> in word form.
+            </div>
+
+            <div class="example-box">
+                <p>Think:</p>
+                <ul>
+                    <li>20,000 = Twenty thousand</li>
+                    <li>008 = eight (skip the zeros)</li>
+                    <li>07 cents = 07/100 (keep zero in fraction)</li>
+                </ul>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', true)">A) Twenty thousand, eight and 07/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', false)">B) Twenty thousand and eight and 07/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'C', false)">C) Twenty thousand, zero hundred eight and 7/100</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 3 -->
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Last one!</h2>
+            <div class="question">
+                Write <strong>$15,002.09</strong> in word form for a check.
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', true)">A) Fifteen thousand, two and 09/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', false)">B) Fifteen thousand and two and 09/100</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'C', false)">C) Fifteen thousand, two and 9/100</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS -->
+
+        <!-- Warehouse A -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write <strong>$203.05</strong> in word form for a check.
+            </div>
+            <input type="text" id="warehouse-a-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('warehouse-a', 'two hundred three and 05/100')">Submit Answer</button>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse B -->
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write <strong>$1,450.99</strong> in word form for a check.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'A', false)">A) One thousand, four hundred and fifty and 99/100</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'B', true)">B) One thousand, four hundred fifty and 99/100</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'C', false)">C) Fourteen hundred fifty and 99/100</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'D', false)">D) One thousand, four hundred fifty and ninety-nine cents</button>
+            </div>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse C -->
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write <strong>$8,020.40</strong> in word form for a check.
+            </div>
+            <input type="text" id="warehouse-c-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('warehouse-c', 'eight thousand, twenty and 40/100')">Submit Answer</button>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse D -->
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write <strong>$350.00</strong> in word form for a check.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'A', false)">A) Three hundred fifty</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'B', false)">B) Three hundred and fifty and 00/100</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'C', true)">C) Three hundred fifty and 00/100</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'D', false)">D) Three hundred fifty dollars</button>
+            </div>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse E -->
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write <strong>$25,100.50</strong> in word form for a check.
+            </div>
+            <input type="text" id="warehouse-e-input" placeholder="Type your answer">
+            <button onclick="checkTextAnswer('warehouse-e', 'twenty-five thousand, one hundred and 50/100')">Submit Answer</button>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="card" id="completion">
+            <div class="completion-message">
+                <h1>🎉 Excellent Work, Linda! 🎉</h1>
+                <h2>You've completed Concept 2: Writing Numbers in Word Form!</h2>
+            </div>
+
+            <div class="stats-box" id="final-stats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <p style="font-size: 1.15em; margin: 25px 0;">You've mastered writing check amounts in word form - a crucial real-world skill for banking and financial transactions!</p>
+
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Next Step:</h3>
+                <p style="font-size: 1.1em;">Great job! Now go to Concepts 3-5 using the link I sent you.</p>
+                <p style="margin-top: 15px; font-size: 0.95em;"><em>(Or if you want to tell me you finished, click the button below!)</em></p>
+            </div>
+
+            <button onclick="tellBernard()" style="margin-right: 10px;">✉️ Tell Bernard I Finished!</button>
+            <button onclick="location.reload()">🔄 Review This Concept Again</button>
+        </div>
+
+    </div>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        // Student Configuration
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-2-check-writing';
+
+        // Session Data
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        // Warehouse problem queue
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        // Navigate to next card
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+                document.getElementById('completion').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        // Check multiple choice answer
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22; color: white;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c; color: white;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Check text input answer (flexible matching for check writing)
+        window.checkTextAnswer = function(questionId, correctAnswer) {
+            const inputId = questionId + '-input';
+            const input = document.getElementById(inputId);
+            const userAnswer = input.value.trim().toLowerCase();
+            const normalizedCorrect = correctAnswer.toLowerCase();
+            
+            // Normalize both answers for comparison
+            const normalizeCheckAnswer = (str) => {
+                return str
+                    .replace(/\s+/g, ' ')  // normalize spaces
+                    .replace(/,/g, '')      // remove commas
+                    .replace(/-/g, '')      // remove hyphens
+                    .replace(/and/g, '')    // remove 'and'
+                    .replace(/\//g, '')     // remove slashes
+                    .trim();
+            };
+            
+            const normalizedUser = normalizeCheckAnswer(userAnswer);
+            const normalizedAnswer = normalizeCheckAnswer(normalizedCorrect);
+            
+            const isCorrect = normalizedUser === normalizedAnswer || userAnswer === normalizedCorrect;
+
+            const answerRecord = {
+                question: questionId,
+                answer: input.value,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            input.disabled = true;
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            let nextCardId = '';
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                input.style.borderColor = '#27ae60';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                input.style.borderColor = '#e74c3c';
+                
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e67e22; color: white;">The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e74c3c; color: white;">Let's review! The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            warehouseQueue = [...warehouseProblems];
+
+            if (score === 5) {
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'completion';
+        }
+
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                return 'completion';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'completion' && mutation.target.classList.contains('active')) {
+                        showCompletionStats();
+                    }
+                });
+            });
+
+            const completionCard = document.getElementById('completion');
+            if (completionCard) {
+                observer.observe(completionCard, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function showCompletionStats() {
+            sessionData.completed = true;
+            sessionData.endTime = new Date().toISOString();
+            
+            const totalQuestions = sessionData.mainPathCorrect + sessionData.mainPathIncorrect;
+            const percentage = Math.round((sessionData.mainPathCorrect / totalQuestions) * 100);
+            
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.mainPathCorrect}/${totalQuestions}</div>
+                    <div class="stat-label">Questions Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.warehouseCompleted.length}</div>
+                    <div class="stat-label">Bonus Problems</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.remediationUsed.length}</div>
+                    <div class="stat-label">Reviews Needed</div>
+                </div>
+            `;
+            
+            document.getElementById('final-stats').innerHTML = statsHTML;
+            saveProgress();
+        }
+
+        window.tellBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Concept 2: Check Writing!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished Concept 2: Writing Numbers in Word Form!\n\nMy score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nThanks,\nLinda`);
+            window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        };
+
+        saveProgress();
+    
+
+        // Auto-notify once the completion stats are shown
+        (function() {
+            const _orig = window.showCompletionStats;
+            if (typeof _orig === "function") {
+                window.showCompletionStats = function() {
+                    const r = _orig.apply(this, arguments);
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                    return r;
+                };
+            }
+        })();
+        
+    </script>
+</body>
+</html>

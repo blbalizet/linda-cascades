@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 6: Prime Factorization - Linda's Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .definition-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .definition-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .factor-tree {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 2px solid #34495e;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2em;
+        }
+
+        .tree-level {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .tree-number {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e67e22;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .tree-prime {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .tree-composite {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .tree-connector {
+            font-size: 1.5em;
+            color: #34495e;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #34495e;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        td {
+            background: white;
+            font-size: 1.1em;
+        }
+
+        .prime-list {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+            text-align: center;
+        }
+
+        .prime-numbers {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #27ae60;
+            margin-top: 10px;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.15em;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        .step-by-step {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step {
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .exponent-note {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>What are Prime Numbers?</h1>
+            
+            <div class="definition-box">
+                <div class="definition-title">Prime Number</div>
+                <p style="font-size: 1.2em;">A number that has <strong>exactly 2 factors</strong>: 1 and itself</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 7 prime?</strong></p>
+                <p>Factors of 7: 1 and 7</p>
+                <p>That's exactly 2 factors, so <strong>YES, 7 is prime!</strong></p>
+            </div>
+
+            <div class="prime-list">
+                <p><strong>First 10 Prime Numbers:</strong></p>
+                <div class="prime-numbers">2, 3, 5, 7, 11, 13, 17, 19, 23, 29</div>
+            </div>
+
+            <p><strong>Important:</strong> 2 is the only even prime number!</p>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>What are Composite Numbers?</h1>
+            
+            <div class="definition-box">
+                <div class="definition-title">Composite Number</div>
+                <p style="font-size: 1.2em;">A number that has <strong>more than 2 factors</strong></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 12 composite?</strong></p>
+                <p>Factors of 12: 1, 2, 3, 4, 6, 12</p>
+                <p>That's 6 factors (more than 2), so <strong>YES, 12 is composite!</strong></p>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Number</th>
+                    <th>Factors</th>
+                    <th>Prime or Composite?</th>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>1, 5</td>
+                    <td style="color: #27ae60; font-weight: bold;">Prime</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>1, 3, 9</td>
+                    <td style="color: #3498db; font-weight: bold;">Composite</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>1, 11</td>
+                    <td style="color: #27ae60; font-weight: bold;">Prime</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Special Cases: 0 and 1</h1>
+            
+            <div class="definition-box">
+                <div class="definition-title">Important Rules:</div>
+                <ul style="margin-top: 15px;">
+                    <li><strong>0 is NEITHER prime nor composite</strong></li>
+                    <li><strong>1 is NEITHER prime nor composite</strong></li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 1.1em;">Why? Because prime numbers need <strong>exactly 2</strong> factors. The number 1 only has <strong>one</strong> factor (itself).</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Quick Check:</strong></p>
+                <table>
+                    <tr>
+                        <th>Number</th>
+                        <th>Classification</th>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>Neither</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Neither</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td style="color: #27ae60; font-weight: bold;">Prime</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td style="color: #3498db; font-weight: bold;">Composite</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>What is Prime Factorization?</h1>
+            
+            <div class="definition-box">
+                <div class="definition-title">Prime Factorization</div>
+                <p style="font-size: 1.2em;">Breaking a number down into <strong>prime numbers only</strong> that multiply to give you the original number</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Prime factorization of 12</strong></p>
+                <div class="factor-tree">
+                    <div class="tree-level">
+                        <span class="tree-number">12</span>
+                    </div>
+                    <div class="tree-connector">↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 20px;">×</span>
+                        <span class="tree-composite">6</span>
+                    </div>
+                    <div class="tree-connector" style="margin-left: 100px;">↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-prime" style="visibility: hidden;">2</span>
+                        <span style="margin: 0 20px; visibility: hidden;">×</span>
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 20px;">×</span>
+                        <span class="tree-prime">3</span>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.2em;">Prime factorization of 12 = <strong>2 × 2 × 3</strong></p>
+            </div>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Using a Factor Tree</h1>
+            <p>A <strong>factor tree</strong> helps us find prime factorization step by step.</p>
+            
+            <div class="step-by-step">
+                <div class="step"><strong>Step 1:</strong> Start with your number at the top</div>
+                <div class="step"><strong>Step 2:</strong> Break it into ANY two factors</div>
+                <div class="step"><strong>Step 3:</strong> Keep breaking down until all branches end in prime numbers</div>
+                <div class="step"><strong>Step 4:</strong> Circle all the prime numbers</div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Find prime factorization of 30</strong></p>
+                <div class="factor-tree">
+                    <div class="tree-level">
+                        <span class="tree-number">30</span>
+                    </div>
+                    <div class="tree-connector">↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-prime">5</span>
+                        <span style="margin: 0 20px;">×</span>
+                        <span class="tree-composite">6</span>
+                    </div>
+                    <div class="tree-connector" style="margin-left: 100px;">↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-prime" style="visibility: hidden;">5</span>
+                        <span style="margin: 0 20px; visibility: hidden;">×</span>
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 20px;">×</span>
+                        <span class="tree-prime">3</span>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.2em;">30 = <strong>2 × 3 × 5</strong></p>
+            </div>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 6 (Practice Example 1) -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                Is <strong>13</strong> prime or composite?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Prime</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Factors of 13: 1 and 13</div>
+                    <div class="step">That's exactly 2 factors</div>
+                    <div class="step">So 13 is <strong>prime</strong>!</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 7 (Practice Example 2) -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                Find the prime factorization of <strong>24</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 2 × 2 × 2 × 3 or 2³ × 3</strong></p>
+                <div class="factor-tree">
+                    <div class="tree-level">
+                        <span class="tree-number">24</span>
+                    </div>
+                    <div class="tree-connector">↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-composite">4</span>
+                        <span style="margin: 0 20px;">×</span>
+                        <span class="tree-composite">6</span>
+                    </div>
+                    <div class="tree-connector">↙ ↘     ↙ ↘</div>
+                    <div class="tree-level">
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 10px;">×</span>
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 20px;"></span>
+                        <span class="tree-prime">2</span>
+                        <span style="margin: 0 10px;">×</span>
+                        <span class="tree-prime">3</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 8 (Exponent form) -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Writing in Exponential Form</h1>
+            <p>When you have repeated prime factors, you can write them using <strong>exponents</strong>.</p>
+            
+            <div class="exponent-note">
+                <p style="font-size: 1.2em;"><strong>2 × 2 × 2 = 2³</strong></p>
+                <p style="margin-top: 10px;">The small 3 means "use 2 as a factor 3 times"</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Prime factorization of 72</strong></p>
+                <p>Long form: 2 × 2 × 2 × 3 × 3</p>
+                <p style="font-size: 1.3em; margin-top: 10px;"><strong>Exponential form: 2³ × 3²</strong></p>
+            </div>
+
+            <table style="margin-top: 20px;">
+                <tr>
+                    <th>Number</th>
+                    <th>Prime Factorization</th>
+                    <th>Exponential Form</th>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>2 × 2 × 2</td>
+                    <td>2³</td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td>2 × 3 × 3</td>
+                    <td>2 × 3²</td>
+                </tr>
+                <tr>
+                    <td>50</td>
+                    <td>2 × 5 × 5</td>
+                    <td>2 × 5²</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 9 (Practice Example 3) -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 6: Prime & Composite Numbers</div>
+            <h1>Practice Example 3</h1>
+            <div class="question">
+                Write the prime factorization of <strong>36</strong> in exponential form
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 2² × 3²</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Break down: 36 = 2 × 2 × 3 × 3</div>
+                    <div class="step">Group repeated factors: (2 × 2) × (3 × 3)</div>
+                    <div class="step">Use exponents: <strong>2² × 3²</strong></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- QUESTION 1 (Multiple Choice) -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 6: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>17</strong> prime or composite?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', true)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'C', false)">C) Neither</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Identifying prime numbers</strong>
+            </div>
+            
+            <p>For <strong>17</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">List all factors: 1 and 17</div>
+                <div class="step">Count the factors: 2 factors</div>
+                <div class="step">Exactly 2 factors means it's <strong>PRIME</strong></div>
+            </div>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q1 REMEDIATION 2 -->
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with support!</h2>
+            <div class="question">
+                Is <strong>11</strong> prime or composite?
+            </div>
+
+            <div class="example-box">
+                <p>Factors of 11: 1 and 11</p>
+                <p>That's exactly 2 factors!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', true)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', false)">B) Composite</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 3 -->
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                Is <strong>19</strong> prime or composite?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', true)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'C', false)">C) Neither</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 (Multiple Choice - composite) -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 6: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>15</strong> prime or composite?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q2', 'B', true)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q2', 'C', false)">C) Neither</button>
+            </div>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Identifying composite numbers</strong>
+            </div>
+            
+            <p>For <strong>15</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">List all factors: 1, 3, 5, 15</div>
+                <div class="step">Count the factors: 4 factors</div>
+                <div class="step">More than 2 factors means it's <strong>COMPOSITE</strong></div>
+            </div>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q2 REMEDIATION 2 -->
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with support</h2>
+            <div class="question">
+                Is <strong>21</strong> prime or composite?
+            </div>
+
+            <div class="example-box">
+                <p>Factors of 21: 1, 3, 7, 21</p>
+                <p>That's 4 factors (more than 2)!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2-r2', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q2-r2', 'B', true)">B) Composite</button>
+            </div>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 3 -->
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without help now!</h2>
+            <div class="question">
+                Is <strong>20</strong> prime or composite?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2-r3', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q2-r3', 'B', true)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q2-r3', 'C', false)">C) Neither</button>
+            </div>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 (Fill in blank - prime factorization) -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 6: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                What is the prime factorization of <strong>20</strong>?
+            </div>
+            <p>Write using multiplication signs, smallest to largest (e.g., "2 × 2 × 5"):</p>
+            <input type="text" id="q3-input" placeholder="Enter prime factorization">
+            <button onclick="checkTextAnswer('q3', '2 × 2 × 5')">Submit Answer</button>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Finding prime factorization</strong>
+            </div>
+            
+            <p>For <strong>20</strong>:</p>
+            
+            <div class="factor-tree">
+                <div class="tree-level">
+                    <span class="tree-number">20</span>
+                </div>
+                <div class="tree-connector">↙ ↘</div>
+                <div class="tree-level">
+                    <span class="tree-composite">4</span>
+                    <span style="margin: 0 20px;">×</span>
+                    <span class="tree-prime">5</span>
+                </div>
+                <div class="tree-connector">↙ ↘</div>
+                <div class="tree-level">
+                    <span class="tree-prime">2</span>
+                    <span style="margin: 0 10px;">×</span>
+                    <span class="tree-prime">2</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px; font-size: 1.2em;">20 = <strong>2 × 2 × 5</strong></p>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q3 REMEDIATION 2 -->
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with chart support</h2>
+            <div class="question">
+                What is the prime factorization of <strong>18</strong>?
+            </div>
+
+            <div class="factor-tree">
+                <div class="tree-level">
+                    <span class="tree-number">18</span>
+                </div>
+                <div class="tree-connector">↙ ↘</div>
+                <div class="tree-level">
+                    <span class="tree-prime">2</span>
+                    <span style="margin: 0 20px;">×</span>
+                    <span class="tree-composite">9</span>
+                </div>
+                <div class="tree-connector" style="margin-left: 100px;">↙ ↘</div>
+                <div class="tree-level">
+                    <span class="tree-prime" style="visibility: hidden;">2</span>
+                    <span style="margin: 0 20px; visibility: hidden;">×</span>
+                    <span class="tree-prime">3</span>
+                    <span style="margin: 0 10px;">×</span>
+                    <span class="tree-prime">3</span>
+                </div>
+            </div>
+
+            <input type="text" id="q3-r2-input" placeholder="Enter prime factorization">
+            <button onclick="checkTextAnswer('q3-r2', '2 × 3 × 3')">Submit Answer</button>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 3 -->
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>No chart - you've got this!</h2>
+            <div class="question">
+                What is the prime factorization of <strong>28</strong>?
+            </div>
+
+            <input type="text" id="q3-r3-input" placeholder="Enter prime factorization">
+            <button onclick="checkTextAnswer('q3-r3', '2 × 2 × 7')">Submit Answer</button>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 (Multiple Choice - exponential form) -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 6: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                Write the prime factorization of <strong>32</strong> in exponential form
+            </div>
+            <p>Hint: 32 = 2 × 2 × 2 × 2 × 2</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4', 'A', false)">A) 2⁴</button>
+                <button class="option-btn" onclick="checkAnswer('q4', 'B', true)">B) 2⁵</button>
+                <button class="option-btn" onclick="checkAnswer('q4', 'C', false)">C) 4²</button>
+                <button class="option-btn" onclick="checkAnswer('q4', 'D', false)">D) 8 × 4</button>
+            </div>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Writing in exponential form</strong>
+            </div>
+            
+            <p>For <strong>32</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Prime factorization: 2 × 2 × 2 × 2 × 2</div>
+                <div class="step">Count how many 2's: Five 2's</div>
+                <div class="step">Write as: <strong>2⁵</strong></div>
+                <div class="step">The 5 means "use 2 as a factor 5 times"</div>
+            </div>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q4 REMEDIATION 2 -->
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try building this one</h2>
+            <div class="question">
+                Write the prime factorization of <strong>27</strong> in exponential form
+            </div>
+
+            <div class="example-box">
+                <p>Prime factorization: 3 × 3 × 3</p>
+                <p>Count: Three 3's</p>
+                <p>Exponential form: ?</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4-r2', 'A', false)">A) 9 × 3</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r2', 'B', true)">B) 3³</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r2', 'C', false)">C) 3²</button>
+            </div>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 3 -->
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                Write the prime factorization of <strong>16</strong> in exponential form
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'A', false)">A) 2³</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'B', true)">B) 2⁴</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'C', false)">C) 4²</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'D', false)">D) 8 × 2</button>
+            </div>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 (Multiple Choice - special case) -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 6: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>1</strong> prime or composite?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'C', true)">C) Neither</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Special case: The number 1</strong>
+            </div>
+            
+            <div class="step-by-step">
+                <div class="step">Factors of 1: Just 1 (only one factor!)</div>
+                <div class="step">Prime numbers need EXACTLY 2 factors</div>
+                <div class="step">1 has only 1 factor, so it's <strong>NEITHER prime nor composite</strong></div>
+            </div>
+
+            <p style="margin-top: 20px;"><strong>Remember:</strong> Both 0 and 1 are neither prime nor composite!</p>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q5 REMEDIATION 2 -->
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with special cases</h2>
+            <div class="question">
+                Is <strong>0</strong> prime or composite?
+            </div>
+
+            <div class="example-box">
+                <p>Remember: 0 and 1 are special!</p>
+                <p>They are NEITHER prime nor composite</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'C', true)">C) Neither</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 3 -->
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Last one!</h2>
+            <div class="question">
+                Is <strong>2</strong> prime or composite?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', true)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'C', false)">C) Neither</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS -->
+
+        <!-- Warehouse A -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>23</strong> prime or composite?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'A', true)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'B', false)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'C', false)">C) Neither</button>
+            </div>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse B -->
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                What is the prime factorization of <strong>45</strong>?
+            </div>
+            <input type="text" id="warehouse-b-input" placeholder="Enter prime factorization (e.g., 3 × 3 × 5)">
+            <button onclick="checkTextAnswer('warehouse-b', '3 × 3 × 5')">Submit Answer</button>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse C -->
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>25</strong> prime or composite?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'A', false)">A) Prime</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'B', true)">B) Composite</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'C', false)">C) Neither</button>
+            </div>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse D -->
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Write the prime factorization of <strong>50</strong> in exponential form
+            </div>
+            <p>Hint: 50 = 2 × 5 × 5</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'A', false)">A) 10 × 5</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'B', true)">B) 2 × 5²</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'C', false)">C) 5² × 2²</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'D', false)">D) 25 × 2</button>
+            </div>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse E -->
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                What is the prime factorization of <strong>40</strong>?
+            </div>
+            <input type="text" id="warehouse-e-input" placeholder="Enter prime factorization">
+            <button onclick="checkTextAnswer('warehouse-e', '2 × 2 × 2 × 5')">Submit Answer</button>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="card" id="completion">
+            <div class="completion-message">
+                <h1>🎉 Excellent Work, Linda! 🎉</h1>
+                <h2>You've completed Concept 6: Prime & Composite Numbers!</h2>
+            </div>
+
+            <div class="stats-box" id="final-stats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <p style="font-size: 1.15em; margin: 25px 0;">You've mastered identifying prime and composite numbers and finding prime factorization - key skills for working with fractions and algebra!</p>
+
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Next Step:</h3>
+                <p style="font-size: 1.1em;">Almost there! Now move on to Concept 7 (Divisibility Rules) using the link I sent you.</p>
+                <p style="margin-top: 15px; font-size: 0.95em;"><em>(Or if you want to tell me you finished, click the button below!)</em></p>
+            </div>
+
+            <button onclick="tellBernard()" style="margin-right: 10px;">✉️ Tell Bernard I Finished!</button>
+            <button onclick="location.reload()">🔄 Review This Concept Again</button>
+        </div>
+
+    </div>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        // Student Configuration
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-6-prime-factorization';
+
+        // Session Data
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        // Warehouse problem queue
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        // Navigate to next card
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+                document.getElementById('completion').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        // Check multiple choice answer
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22; color: white;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c; color: white;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Check text input answer (for prime factorization)
+        window.checkTextAnswer = function(questionId, correctAnswer) {
+            const inputId = questionId + '-input';
+            const input = document.getElementById(inputId);
+            const userAnswer = input.value.trim().toLowerCase();
+            
+            // Normalize both answers (remove spaces, accept different formats)
+            const normalize = (str) => {
+                return str.replace(/\s+/g, '').replace(/\*/g, '×').replace(/x/g, '×');
+            };
+            
+            const normalizedUser = normalize(userAnswer);
+            const normalizedCorrect = normalize(correctAnswer);
+            
+            // Also accept answers in different order for prime factorization
+            const sortFactors = (str) => {
+                return str.split('×').sort().join('×');
+            };
+            
+            const isCorrect = normalizedUser === normalizedCorrect || 
+                             sortFactors(normalizedUser) === sortFactors(normalizedCorrect);
+
+            const answerRecord = {
+                question: questionId,
+                answer: userAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            input.disabled = true;
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            let nextCardId = '';
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                input.style.borderColor = '#27ae60';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                input.style.borderColor = '#e74c3c';
+                
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e67e22; color: white;">The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e74c3c; color: white;">Let's review! The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            warehouseQueue = [...warehouseProblems];
+
+            if (score === 5) {
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'completion';
+        }
+
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                return 'completion';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'completion' && mutation.target.classList.contains('active')) {
+                        showCompletionStats();
+                    }
+                });
+            });
+
+            const completionCard = document.getElementById('completion');
+            if (completionCard) {
+                observer.observe(completionCard, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function showCompletionStats() {
+            sessionData.completed = true;
+            sessionData.endTime = new Date().toISOString();
+            
+            const totalQuestions = sessionData.mainPathCorrect + sessionData.mainPathIncorrect;
+            const percentage = Math.round((sessionData.mainPathCorrect / totalQuestions) * 100);
+            
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.mainPathCorrect}/${totalQuestions}</div>
+                    <div class="stat-label">Questions Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.warehouseCompleted.length}</div>
+                    <div class="stat-label">Bonus Problems</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.remediationUsed.length}</div>
+                    <div class="stat-label">Reviews Needed</div>
+                </div>
+            `;
+            
+            document.getElementById('final-stats').innerHTML = statsHTML;
+            saveProgress();
+        }
+
+        window.tellBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Concept 6: Prime Factorization!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished Concept 6: Prime & Composite Numbers and Prime Factorization!\n\nMy score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nThanks,\nLinda`);
+            window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        };
+
+        saveProgress();
+    
+
+        // Auto-notify once the completion stats are shown
+        (function() {
+            const _orig = window.showCompletionStats;
+            if (typeof _orig === "function") {
+                window.showCompletionStats = function() {
+                    const r = _orig.apply(this, arguments);
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                    return r;
+                };
+            }
+        })();
+        
+    </script>
+</body>
+</html>

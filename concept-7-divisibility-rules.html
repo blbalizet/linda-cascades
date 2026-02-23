@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 7: Divisibility Rules - Linda's Math Cascade</title>
+    <style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .rule-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .rule-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .rule-summary {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 2px solid #34495e;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        td {
+            background: white;
+            font-size: 1.05em;
+        }
+
+        .trick-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #f39c12;
+        }
+
+        .trick-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .completion-message h1 {
+            color: white;
+            font-size: 2.5em;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        .step-by-step {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step {
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+
+        .digit-highlight {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 3px;
+        }
+
+        .bitmoji-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            text-decoration: none;
+            padding: 16px 35px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .assignment-list {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .assignment-list ol {
+            margin-left: 20px;
+        }
+
+        .assignment-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .assignment-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        
+        <!-- All original instructional cards 1-9 remain exactly the same -->
+        <!-- I'll include them but abbreviated for space -->
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>What are Divisibility Rules?</h1>
+            <p><strong>Divisibility rules</strong> are shortcuts that help you figure out if one number divides evenly into another WITHOUT actually dividing!</p>
+            
+            <div class="example-box">
+                <p><strong>Why are they useful?</strong></p>
+                <ul>
+                    <li>Save time on calculations</li>
+                    <li>Help simplify fractions quickly</li>
+                    <li>Make finding factors easier</li>
+                    <li>Essential for working with large numbers</li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <p style="font-size: 1.2em;">Instead of doing <strong>156 ÷ 3</strong>, we can use a divisibility rule to know instantly that 3 divides evenly into 156!</p>
+            </div>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Divisibility by 2</h1>
+            
+            <div class="rule-box">
+                <div class="rule-title">Rule for 2:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 2 if the <strong>last digit is even</strong> (0, 2, 4, 6, or 8)</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Examples:</strong></p>
+                <table>
+                    <tr>
+                        <th>Number</th>
+                        <th>Last Digit</th>
+                        <th>Divisible by 2?</th>
+                    </tr>
+                    <tr>
+                        <td>38</td>
+                        <td>8 (even)</td>
+                        <td style="color: #27ae60; font-weight: bold;">✓ YES</td>
+                    </tr>
+                    <tr>
+                        <td>125</td>
+                        <td>5 (odd)</td>
+                        <td style="color: #e74c3c; font-weight: bold;">✗ NO</td>
+                    </tr>
+                    <tr>
+                        <td>1,472</td>
+                        <td>2 (even)</td>
+                        <td style="color: #27ae60; font-weight: bold;">✓ YES</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Divisibility by 3</h1>
+            
+            <div class="rule-box">
+                <div class="rule-title">Rule for 3:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 3 if the <strong>sum of all digits is divisible by 3</strong></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 126 divisible by 3?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Step 1: Add the digits: 1 + 2 + 6 = 9</div>
+                    <div class="step">Step 2: Is 9 divisible by 3? YES!</div>
+                    <div class="step">Answer: <strong>126 IS divisible by 3</strong></div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 145 divisible by 3?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Step 1: Add the digits: 1 + 4 + 5 = 10</div>
+                    <div class="step">Step 2: Is 10 divisible by 3? NO!</div>
+                    <div class="step">Answer: <strong>145 is NOT divisible by 3</strong></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Divisibility by 5 and 10</h1>
+            
+            <div class="rule-box">
+                <div class="rule-title">Rule for 5:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 5 if the <strong>last digit is 0 or 5</strong></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Examples:</strong></p>
+                <p>35 → last digit is <span class="digit-highlight">5</span> → Divisible by 5 ✓</p>
+                <p>80 → last digit is <span class="digit-highlight">0</span> → Divisible by 5 ✓</p>
+                <p>42 → last digit is <span class="digit-highlight">2</span> → NOT divisible by 5 ✗</p>
+            </div>
+
+            <div class="rule-box" style="margin-top: 30px;">
+                <div class="rule-title">Rule for 10:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 10 if the <strong>last digit is 0</strong></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Examples:</strong></p>
+                <p>230 → last digit is <span class="digit-highlight">0</span> → Divisible by 10 ✓</p>
+                <p>1,000 → last digit is <span class="digit-highlight">0</span> → Divisible by 10 ✓</p>
+                <p>85 → last digit is <span class="digit-highlight">5</span> → NOT divisible by 10 ✗</p>
+            </div>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Divisibility by 6</h1>
+            
+            <div class="rule-box">
+                <div class="rule-title">Rule for 6:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 6 if it's divisible by <strong>BOTH 2 AND 3</strong></p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 72 divisible by 6?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Check for 2: Last digit is 2 (even) → ✓ YES</div>
+                    <div class="step">Check for 3: 7 + 2 = 9, and 9 ÷ 3 = 3 → ✓ YES</div>
+                    <div class="step">Both tests pass! → <strong>72 IS divisible by 6</strong></div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 45 divisible by 6?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Check for 2: Last digit is 5 (odd) → ✗ NO</div>
+                    <div class="step">Since it fails the test for 2, we can stop!</div>
+                    <div class="step"><strong>45 is NOT divisible by 6</strong></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 6 -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Divisibility by 9</h1>
+            
+            <div class="rule-box">
+                <div class="rule-title">Rule for 9:</div>
+                <p style="font-size: 1.2em;">A number is divisible by 9 if the <strong>sum of all digits is divisible by 9</strong></p>
+            </div>
+
+            <div class="trick-box">
+                <div class="trick-title">💡 Notice Something?</div>
+                <p>The rule for 9 is almost the same as the rule for 3! But instead of checking if the sum is divisible by 3, we check if it's divisible by 9.</p>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 234 divisible by 9?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Step 1: Add the digits: 2 + 3 + 4 = 9</div>
+                    <div class="step">Step 2: Is 9 divisible by 9? YES!</div>
+                    <div class="step">Answer: <strong>234 IS divisible by 9</strong></div>
+                </div>
+            </div>
+
+            <div class="example-box">
+                <p><strong>Example: Is 157 divisible by 9?</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Step 1: Add the digits: 1 + 5 + 7 = 13</div>
+                    <div class="step">Step 2: Is 13 divisible by 9? NO!</div>
+                    <div class="step">Answer: <strong>157 is NOT divisible by 9</strong></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 7 -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Quick Reference Chart</h1>
+            
+            <table>
+                <tr>
+                    <th>Divisible by</th>
+                    <th>Rule</th>
+                </tr>
+                <tr>
+                    <td><strong>2</strong></td>
+                    <td>Last digit is even (0, 2, 4, 6, 8)</td>
+                </tr>
+                <tr>
+                    <td><strong>3</strong></td>
+                    <td>Sum of digits is divisible by 3</td>
+                </tr>
+                <tr>
+                    <td><strong>5</strong></td>
+                    <td>Last digit is 0 or 5</td>
+                </tr>
+                <tr>
+                    <td><strong>6</strong></td>
+                    <td>Divisible by BOTH 2 AND 3</td>
+                </tr>
+                <tr>
+                    <td><strong>9</strong></td>
+                    <td>Sum of digits is divisible by 9</td>
+                </tr>
+                <tr>
+                    <td><strong>10</strong></td>
+                    <td>Last digit is 0</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 1 -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                Is <strong>84</strong> divisible by 2?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: YES</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Look at the last digit: 4</div>
+                    <div class="step">4 is even</div>
+                    <div class="step">So 84 IS divisible by 2 ✓</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 2 -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 7: Divisibility Rules</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                Is <strong>213</strong> divisible by 3?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: YES</strong></p>
+                <div class="step-by-step">
+                    <div class="step">Add the digits: 2 + 1 + 3 = 6</div>
+                    <div class="step">Is 6 divisible by 3? YES!</div>
+                    <div class="step">So 213 IS divisible by 3 ✓</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- All Q1-Q5 and their remediation cards remain exactly the same -->
+        <!-- All warehouse problems remain exactly the same -->
+        <!-- I'll abbreviate these for space but they're all included -->
+
+        <!-- QUESTION 1 -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 7: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>156</strong> divisible by 2?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', false)">B) No</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1-3 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Checking divisibility by 2</strong>
+            </div>
+            
+            <p>For <strong>156</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Look at the last digit: 6</div>
+                <div class="step">Is 6 even? YES!</div>
+                <div class="step"><strong>156 IS divisible by 2</strong></div>
+            </div>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with support!</h2>
+            <div class="question">
+                Is <strong>238</strong> divisible by 2?
+            </div>
+
+            <div class="example-box">
+                <p>Last digit: 8</p>
+                <p>8 is even!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', false)">B) No</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                Is <strong>541</strong> divisible by 2?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', false)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', true)">B) No</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 7: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>147</strong> divisible by 3?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q2', 'B', false)">B) No</button>
+            </div>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1-3 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Checking divisibility by 3</strong>
+            </div>
+            
+            <p>For <strong>147</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Add the digits: 1 + 4 + 7 = 12</div>
+                <div class="step">Is 12 divisible by 3? YES! (12 ÷ 3 = 4)</div>
+                <div class="step"><strong>147 IS divisible by 3</strong></div>
+            </div>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with support</h2>
+            <div class="question">
+                Is <strong>225</strong> divisible by 3?
+            </div>
+
+            <div class="example-box">
+                <p>Add digits: 2 + 2 + 5 = 9</p>
+                <p>Is 9 divisible by 3? YES!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2-r2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q2-r2', 'B', false)">B) No</button>
+            </div>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without help now!</h2>
+            <div class="question">
+                Is <strong>142</strong> divisible by 3?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q2-r3', 'A', false)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q2-r3', 'B', true)">B) No</button>
+            </div>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 7: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>420</strong> divisible by 10?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'B', false)">B) No</button>
+            </div>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1-3 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Checking divisibility by 10</strong>
+            </div>
+            
+            <p>For <strong>420</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Look at the last digit: 0</div>
+                <div class="step">The last digit IS 0</div>
+                <div class="step"><strong>420 IS divisible by 10</strong></div>
+            </div>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with chart support</h2>
+            <div class="question">
+                Is <strong>850</strong> divisible by 10?
+            </div>
+
+            <div class="example-box">
+                <p>Last digit: 0</p>
+                <p>Rule: Last digit must be 0</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'B', false)">B) No</button>
+            </div>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>No chart - you've got this!</h2>
+            <div class="question">
+                Is <strong>275</strong> divisible by 10?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'A', false)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'B', true)">B) No</button>
+            </div>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 7: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>72</strong> divisible by 6?
+            </div>
+            <p>Remember: Must be divisible by BOTH 2 AND 3</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q4', 'B', false)">B) No</button>
+            </div>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1-3 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Checking divisibility by 6</strong>
+            </div>
+            
+            <p>For <strong>72</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Check for 2: Last digit is 2 (even) → ✓</div>
+                <div class="step">Check for 3: 7 + 2 = 9, and 9 ÷ 3 = 3 → ✓</div>
+                <div class="step">Both pass! <strong>72 IS divisible by 6</strong></div>
+            </div>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try building this one</h2>
+            <div class="question">
+                Is <strong>48</strong> divisible by 6?
+            </div>
+
+            <div class="example-box">
+                <p>Check for 2: Last digit 8 (even) → ✓</p>
+                <p>Check for 3: 4 + 8 = 12, divisible by 3 → ✓</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4-r2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r2', 'B', false)">B) No</button>
+            </div>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                Is <strong>51</strong> divisible by 6?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'A', false)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q4-r3', 'B', true)">B) No</button>
+            </div>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 7: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                Is <strong>162</strong> divisible by 9?
+            </div>
+            <p>Remember: Sum of digits must be divisible by 9</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', false)">B) No</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1-3 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Checking divisibility by 9</strong>
+            </div>
+            
+            <p>For <strong>162</strong>:</p>
+            
+            <div class="step-by-step">
+                <div class="step">Add the digits: 1 + 6 + 2 = 9</div>
+                <div class="step">Is 9 divisible by 9? YES!</div>
+                <div class="step"><strong>162 IS divisible by 9</strong></div>
+            </div>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with division by 9</h2>
+            <div class="question">
+                Is <strong>135</strong> divisible by 9?
+            </div>
+
+            <div class="example-box">
+                <p>Add digits: 1 + 3 + 5 = 9</p>
+                <p>Is 9 divisible by 9? YES!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', false)">B) No</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Last one!</h2>
+            <div class="question">
+                Is <strong>154</strong> divisible by 9?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', false)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', true)">B) No</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS A-E -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>375</strong> divisible by 5?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'B', false)">B) No</button>
+            </div>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>534</strong> divisible by 2?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-b', 'B', false)">B) No</button>
+            </div>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>216</strong> divisible by 3?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'B', false)">B) No</button>
+            </div>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>144</strong> divisible by 6?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'B', false)">B) No</button>
+            </div>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Is <strong>198</strong> divisible by 9?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'A', true)">A) Yes</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'B', false)">B) No</button>
+            </div>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- ===== NEW CLOSING CASCADE ===== -->
+
+        <!-- CLOSING CARD 1: CELEBRATION -->
+        <div class="card" id="closing-1">
+            <div class="completion-message">
+                <h1>🎉 CONGRATULATIONS, LINDA! 🎉</h1>
+                <p style="font-size: 1.3em; margin-top: 20px;">You just completed all seven concepts in Unit 1!</p>
+            </div>
+            
+            <p style="font-size: 1.1em; text-align: center; margin-top: 25px;">Take a moment to celebrate—this wasn't easy, and you stuck with it. You should be proud of yourself.</p>
+            
+            <div style="text-align: center;">
+                <button onclick="nextCard('closing-2')">Continue</button>
+            </div>
+        </div>
+
+        <!-- CLOSING CARD 2: WHAT YOU ACCOMPLISHED -->
+        <div class="card" id="closing-2">
+            <h1>Look How Far You've Come</h1>
+            
+            <p>You mastered:</p>
+            
+            <div class="rule-summary">
+                <ul style="list-style: none; margin-left: 0;">
+                    <li>✓ <strong>Place Value</strong> - Reading and writing decimals with confidence</li>
+                    <li>✓ <strong>Check Writing</strong> - A practical skill you'll use for life</li>
+                    <li>✓ <strong>Rounding & Estimating</strong> - Mental math shortcuts</li>
+                    <li>✓ <strong>Integers & Absolute Value</strong> - Understanding positive and negative numbers</li>
+                    <li>✓ <strong>Operations on Integers</strong> - Adding, subtracting, multiplying, dividing with negatives</li>
+                    <li>✓ <strong>Prime Factorization</strong> - Breaking numbers down to their building blocks</li>
+                    <li>✓ <strong>Divisibility Rules</strong> - Quick tricks to simplify fractions and factors</li>
+                </ul>
+            </div>
+            
+            <p style="font-size: 1.1em; margin-top: 20px;"><strong>These aren't just random math topics—they're the foundation for everything else in algebra. You're building something real here.</strong></p>
+            
+            <button onclick="nextCard('closing-3')">Continue</button>
+        </div>
+
+        <!-- CLOSING CARD 3: WHAT'S NEXT IN SCHOOLOGY -->
+        <div class="card" id="closing-3">
+            <h1>Now for the Real Work</h1>
+            
+            <p>Time to put this knowledge into action! Head over to <strong>Schoology</strong> and complete these Unit 1 assignments (access them through the <strong>Updates</strong> page):</p>
+            
+            <div class="assignment-list">
+                <p><strong>✓ Complete these in order:</strong></p>
+                <ol>
+                    <li>Unit 1 Introduction</li>
+                    <li>Pre-Algebra A Unit 1 Pre-Test Number Sense</li>
+                    <li>Unit 1 What Do You Know (Discussion - easy points)</li>
+                    <li>Unit 1 Vocabulary Flash Card Quizlet</li>
+                    <li>Lesson 1.1 - Place Value</li>
+                    <li>Lesson 1.2 - Rounding and Estimating</li>
+                    <li>Lesson 1.3 - Comparing Integers and Absolute Value</li>
+                    <li>Lesson 1.4 - Operations on Integers</li>
+                    <li>Lesson 1.5 - Factoring and Prime and Composite Numbers</li>
+                    <li>Unit 1 Summary</li>
+                    <li>Pre-Algebra Unit 1 (A) Test: Number Sense</li>
+                </ol>
+            </div>
+            
+            <p style="font-size: 1.1em; margin-top: 20px;"><strong>You've already practiced these concepts—now show what you know!</strong></p>
+            
+            <button onclick="nextCard('closing-4')">Continue</button>
+        </div>
+
+        <!-- CLOSING CARD 4: LOOKING AHEAD -->
+        <div class="card" id="closing-4">
+            <h1>Unit 2 is Waiting</h1>
+            
+            <p>When you finish Unit 1 in Schoology, let me know! If this cascade worked well for you, I'll have a Unit 2 cascade ready to help you tackle the next set of concepts.</p>
+            
+            <div class="info-box">
+                <p><strong>Remember:</strong> your feedback shapes what comes next. The more you share, the better I can make this for you and future students.</p>
+            </div>
+            
+            <p style="font-size: 1.2em; margin-top: 25px;"><strong>You've got this, Linda!</strong></p>
+            
+            <button onclick="nextCard('closing-5')">Continue</button>
+        </div>
+
+        <!-- CLOSING CARD 5: FINAL MESSAGE WITH BITMOJI -->
+        <div class="card" id="closing-5">
+            <h1>We're Going to Miss You</h1>
+            
+            <img src="https://i.imgur.com/your-image-url.png" alt="Mr. Louis' Classroom" class="bitmoji-image" id="bitmoji-img">
+            
+            <p>As you get closer to graduation, know that we at GOAL are incredibly proud of you. You're not just learning math—you're proving to yourself that you can tackle hard things and come out on top.</p>
+            
+            <p><strong>Keep going. Keep pushing. Keep asking questions.</strong></p>
+            
+            <p>And when you walk across that stage, remember all the small wins that got you there—like finishing these seven concepts today.</p>
+            
+            <div class="highlight-box" style="margin-top: 30px;">
+                <p style="font-size: 1.1em; text-align: center;"><strong>Ready to jump into Schoology?</strong></p>
+            </div>
+            
+            <div class="button-group">
+                <button onclick="emailBernard()">📧 Email Bernard: I Finished!</button>
+                <a href="https://linda-welcome.netlify.app" class="secondary-btn">🏠 Back to Welcome Page</a>
+                <a href="https://linda-dashboard.netlify.app" class="secondary-btn">📊 View My Dashboard</a>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-7-divisibility-rules';
+
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22; color: white;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c; color: white;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            warehouseQueue = [...warehouseProblems];
+
+            if (score === 5) {
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'closing-1';
+        }
+
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                sessionData.completed = true;
+                return 'closing-1';
+            }
+        }
+
+        window.emailBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Unit 1 Cascade!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished ALL 7 CONCEPTS in Unit 1!\n\nConcept 7 score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nI'm ready to start the Schoology assignments!\n\nThanks,\nLinda`);
+            window.location.href = `mailto:b.balizet@goalac.org?subject=${subject}&body=${body}`;
+        };
+
+        // Load bitmoji image
+        window.addEventListener('load', function() {
+            const bitmojiImg = document.getElementById('bitmoji-img');
+            if (bitmojiImg) {
+                // You'll need to upload the image and replace this URL
+                bitmojiImg.src = 'data:image/png;base64,YOUR_BASE64_HERE';
+            }
+        });
+
+        saveProgress();
+    
+        // Fallback: try to notify when a completion message becomes visible
+        (function() {
+            const completionEl = document.querySelector('.completion-message, [id*="complete"], .completion-card');
+            if (!completionEl) return;
+            const obs = new MutationObserver(() => {
+                const visible = completionEl && completionEl.offsetParent !== null;
+                if (visible) {
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                }
+            });
+            obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] });
+        })();
+        
+    </script>
+</body>
+</html>

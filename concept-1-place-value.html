@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 1: Place Value - Linda's Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .visual-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+        }
+
+        .visual-table td {
+            border: 2px solid #34495e;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .visual-table .header {
+            background: #34495e;
+            color: white;
+            font-size: 0.85em;
+            padding: 10px 8px;
+        }
+
+        .visual-table .highlight {
+            background: #e67e22;
+            color: white;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+			 color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.15em;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>What is Place Value?</h1>
+            <p>Every digit in a number has a <strong>place value</strong> - the value of where it sits in the number.</p>
+            
+            <div class="example-box">
+                <p><strong>Example:</strong> In the number <strong style="font-size: 1.3em;">153</strong></p>
+                <ul>
+                    <li>The <strong>1</strong> is in the <strong>hundreds</strong> place</li>
+                    <li>The <strong>5</strong> is in the <strong>tens</strong> place</li>
+                    <li>The <strong>3</strong> is in the <strong>ones</strong> place</li>
+                </ul>
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td class="highlight">1</td>
+                    <td class="highlight">5</td>
+                    <td class="highlight">3</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Building Left from Ones</h1>
+            <p>Let's build bigger numbers!</p>
+            <p>Starting from the <strong>ones place</strong>, moving <strong>LEFT</strong> makes each place 10 times bigger:</p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Millions</td>
+                    <td class="header">Hundred-thousands</td>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>1,000,000</td>
+                    <td>100,000</td>
+                    <td>10,000</td>
+                    <td>1,000</td>
+                    <td>100</td>
+                    <td>10</td>
+                    <td>1</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Building Right from Ones</h1>
+            <p>Moving <strong>RIGHT</strong> from the ones place, we add a decimal point and get smaller:</p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                    <td class="header">Thousandths</td>
+                    <td class="header">Ten-thousandths</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td>0.1</td>
+                    <td>0.01</td>
+                    <td>0.001</td>
+                    <td>0.0001</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Example: Big Number</h1>
+            <p>Look at: <strong style="font-size: 1.6em; color: #e67e22;">6,584,791</strong></p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Millions</td>
+                    <td class="header">Hundred-thousands</td>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td class="highlight">6</td>
+                    <td class="highlight">5</td>
+                    <td class="highlight">8</td>
+                    <td class="highlight">4</td>
+                    <td class="highlight">7</td>
+                    <td class="highlight">9</td>
+                    <td class="highlight">1</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Example: Decimal Number</h1>
+            <p>Look at: <strong style="font-size: 1.6em; color: #e67e22;">42.357</strong></p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                    <td class="header">Thousandths</td>
+                </tr>
+                <tr>
+                    <td class="highlight">4</td>
+                    <td class="highlight">2</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td class="highlight">3</td>
+                    <td class="highlight">5</td>
+                    <td class="highlight">7</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 1 (Answer Given) -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                In the number <strong>12,345</strong>, what place is the <strong>5</strong> in?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Ones place</strong></p>
+                <table class="visual-table" style="margin-top: 15px;">
+                    <tr>
+                        <td class="header">Ten-thousands</td>
+                        <td class="header">Thousands</td>
+                        <td class="header">Hundreds</td>
+                        <td class="header">Tens</td>
+                        <td class="header">Ones</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>2</td>
+                        <td>3</td>
+                        <td>4</td>
+                        <td class="highlight">5</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 2 (Answer Given) -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                In the number <strong>23,456</strong>, what digit is in the <strong>hundreds</strong> place?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 4</strong></p>
+                <table class="visual-table" style="margin-top: 15px;">
+                    <tr>
+                        <td class="header">Ten-thousands</td>
+                        <td class="header">Thousands</td>
+                        <td class="header">Hundreds</td>
+                        <td class="header">Tens</td>
+                        <td class="header">Ones</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>3</td>
+                        <td class="highlight">4</td>
+                        <td>5</td>
+                        <td>6</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 3 (Answer Given) -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Practice Example 3</h1>
+            <div class="question">
+                In the number <strong>8,291.67</strong>, what place is the <strong>6</strong> in?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: Tenths place</strong></p>
+                <table class="visual-table" style="margin-top: 15px;">
+                    <tr>
+                        <td class="header">Thousands</td>
+                        <td class="header">Hundreds</td>
+                        <td class="header">Tens</td>
+                        <td class="header">Ones</td>
+                        <td class="header">•</td>
+                        <td class="header">Tenths</td>
+                        <td class="header">Hundredths</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>2</td>
+                        <td>9</td>
+                        <td>1</td>
+                        <td style="font-size: 1.5em;"><strong>•</strong></td>
+                        <td class="highlight">6</td>
+                        <td>7</td>
+                    </tr>
+                </table>
+            </div>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 4 (Answer Given) -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 1: Place Value</div>
+            <h1>Practice Example 4</h1>
+            <div class="question">
+                In the number <strong>705,432</strong>, what digit is in the <strong>ten-thousands</strong> place?
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 0</strong></p>
+                <table class="visual-table" style="margin-top: 15px;">
+                    <tr>
+                        <td class="header">Hundred-thousands</td>
+                        <td class="header">Ten-thousands</td>
+                        <td class="header">Thousands</td>
+                        <td class="header">Hundreds</td>
+                        <td class="header">Tens</td>
+                        <td class="header">Ones</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="highlight">0</td>
+                        <td>5</td>
+                        <td>4</td>
+                        <td>3</td>
+                        <td>2</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 15px;"><em>Remember: Zero can be a digit in any place value!</em></p>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- QUESTION 1 (Multiple Choice) -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 1: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                In the number <strong>3,456</strong>, what place is the <strong>4</strong> in?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', false)">A) Ones</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', false)">B) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'C', true)">C) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'D', false)">D) Thousands</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>No worries! Let's break this down step by step.</strong>
+            </div>
+            <h2>Understanding 3,456</h2>
+            <p>The number is <strong style="font-size: 1.4em; color: #e67e22;">3,456</strong></p>
+            <p>Let's use a place value chart to see where each digit sits:</p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="highlight">4</td>
+                    <td>5</td>
+                    <td>6</td>
+                </tr>
+            </table>
+
+            <p style="font-size: 1.15em; margin-top: 20px;">See how the <strong style="color: #e67e22;">4</strong> sits in the <strong style="color: #e67e22;">hundreds</strong> column?</p>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q1 REMEDIATION 2 (With Support) -->
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with the chart shown!</h2>
+            <div class="question">
+                In the number <strong>7,821</strong>, what place is the <strong>8</strong> in?
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="highlight">8</td>
+                    <td>2</td>
+                    <td>1</td>
+                </tr>
+            </table>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', false)">A) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', true)">B) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'C', false)">C) Thousands</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 3 (Independent) -->
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>One more - no chart this time!</h2>
+            <div class="question">
+                In the number <strong>5,293</strong>, what place is the <strong>2</strong> in?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', false)">A) Ones</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', false)">B) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'C', true)">C) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'D', false)">D) Thousands</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 (Fill in Blank) -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 1: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                In the number <strong>89,271</strong>, what place is the <strong>9</strong> in?
+            </div>
+            <p>Type your answer below:</p>
+            <input type="text" id="q2-input" placeholder="Enter place value (e.g., 'hundreds' or 'thousands')">
+            <button onclick="checkTextAnswer('q2', 'thousands')">Submit Answer</button>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Let's look at 89,271 together</strong>
+            </div>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="highlight">9</td>
+                    <td>2</td>
+                    <td>7</td>
+                    <td>1</td>
+                </tr>
+            </table>
+
+            <p style="font-size: 1.15em; margin-top: 20px;">The <strong style="color: #e67e22;">9</strong> is in the <strong style="color: #e67e22;">thousands</strong> place!</p>
+            <p>Remember: Start from the right (ones) and count left.</p>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q2 REMEDIATION 2 -->
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with the chart shown</h2>
+            <div class="question">
+                In the number <strong>52,847</strong>, what place is the <strong>5</strong> in?
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td class="highlight">5</td>
+                    <td>2</td>
+                    <td>8</td>
+                    <td>4</td>
+                    <td>7</td>
+                </tr>
+            </table>
+
+            <input type="text" id="q2-r2-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('q2-r2', 'ten-thousands')">Submit Answer</button>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 3 -->
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without the chart now!</h2>
+            <div class="question">
+                In the number <strong>63,195</strong>, what place is the <strong>6</strong> in?
+            </div>
+
+            <input type="text" id="q2-r3-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('q2-r3', 'ten-thousands')">Submit Answer</button>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 (Multiple Choice) -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 1: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                In the number <strong>5,024.38</strong>, what place is the <strong>2</strong> in?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3', 'A', true)">A) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'B', false)">B) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'C', false)">C) Ones</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'D', false)">D) Tenths</button>
+            </div>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Decimal numbers - let's chart it!</strong>
+            </div>
+            <p>The number is <strong style="font-size: 1.4em; color: #e67e22;">5,024.38</strong></p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>0</td>
+                    <td class="highlight">2</td>
+                    <td>4</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td>3</td>
+                    <td>8</td>
+                </tr>
+            </table>
+
+            <p style="font-size: 1.15em; margin-top: 20px;">The <strong style="color: #e67e22;">2</strong> is in the <strong style="color: #e67e22;">tens</strong> place!</p>
+            <p>The decimal point doesn't change the place values on the LEFT side.</p>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q3 REMEDIATION 2 -->
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with chart support</h2>
+            <div class="question">
+                In the number <strong>1,637.25</strong>, what place is the <strong>3</strong> in?
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>6</td>
+                    <td class="highlight">3</td>
+                    <td>7</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td>2</td>
+                    <td>5</td>
+                </tr>
+            </table>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'A', false)">A) Ones</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'B', true)">B) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'C', false)">C) Hundreds</button>
+            </div>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 3 -->
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>No chart - you've got this!</h2>
+            <div class="question">
+                In the number <strong>4,892.71</strong>, what place is the <strong>8</strong> in?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'A', false)">A) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'B', true)">B) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'C', false)">C) Thousands</button>
+            </div>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 (Fill in Blank) -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 1: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                In the number <strong>1,687,493</strong>, what place is the <strong>6</strong> in?
+            </div>
+            <input type="text" id="q4-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('q4', 'hundred-thousands')">Submit Answer</button>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Big numbers - same pattern!</strong>
+            </div>
+            <p>The number is <strong style="font-size: 1.4em; color: #e67e22;">1,687,493</strong></p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Millions</td>
+                    <td class="header">Hundred-thousands</td>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td class="highlight">6</td>
+                    <td>8</td>
+                    <td>7</td>
+                    <td>4</td>
+                    <td>9</td>
+                    <td>3</td>
+                </tr>
+            </table>
+
+            <p style="font-size: 1.15em; margin-top: 20px;">The <strong style="color: #e67e22;">6</strong> is in the <strong style="color: #e67e22;">hundred-thousands</strong> place!</p>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q4 REMEDIATION 2 -->
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>With the chart</h2>
+            <div class="question">
+                In the number <strong>3,425,816</strong>, what place is the <strong>4</strong> in?
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Millions</td>
+                    <td class="header">Hundred-thousands</td>
+                    <td class="header">Ten-thousands</td>
+                    <td class="header">Thousands</td>
+                    <td class="header">Hundreds</td>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="highlight">4</td>
+                    <td>2</td>
+                    <td>5</td>
+                    <td>8</td>
+                    <td>1</td>
+                    <td>6</td>
+                </tr>
+            </table>
+
+            <input type="text" id="q4-r2-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('q4-r2', 'hundred-thousands')">Submit Answer</button>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 3 -->
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                In the number <strong>2,738,591</strong>, what place is the <strong>7</strong> in?
+            </div>
+
+            <input type="text" id="q4-r3-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('q4-r3', 'hundred-thousands')">Submit Answer</button>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 (Multiple Choice) -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 1: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                In the number <strong>42.657</strong>, what place is the <strong>5</strong> in?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', false)">A) Tenths</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', true)">B) Hundredths</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'C', false)">C) Thousandths</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'D', false)">D) Ones</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Decimal places - right side of the decimal!</strong>
+            </div>
+            <p>The number is <strong style="font-size: 1.4em; color: #e67e22;">42.657</strong></p>
+            
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Tens</td>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                    <td class="header">Thousandths</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>2</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td>6</td>
+                    <td class="highlight">5</td>
+                    <td>7</td>
+                </tr>
+            </table>
+
+            <p style="font-size: 1.15em; margin-top: 20px;">The <strong style="color: #e67e22;">5</strong> is in the <strong style="color: #e67e22;">hundredths</strong> place!</p>
+            <p>Remember: After the decimal, each place gets smaller going RIGHT.</p>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q5 REMEDIATION 2 -->
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>With chart support</h2>
+            <div class="question">
+                In the number <strong>8.249</strong>, what place is the <strong>4</strong> in?
+            </div>
+
+            <table class="visual-table">
+                <tr>
+                    <td class="header">Ones</td>
+                    <td class="header">•</td>
+                    <td class="header">Tenths</td>
+                    <td class="header">Hundredths</td>
+                    <td class="header">Thousandths</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td style="font-size: 1.5em;"><strong>•</strong></td>
+                    <td>2</td>
+                    <td class="highlight">4</td>
+                    <td>9</td>
+                </tr>
+            </table>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', false)">A) Tenths</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', true)">B) Hundredths</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'C', false)">C) Thousandths</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 3 -->
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                In the number <strong>15.382</strong>, what place is the <strong>8</strong> in?
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', false)">A) Tenths</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', true)">B) Hundredths</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'C', false)">C) Thousandths</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS -->
+        <!-- These will be shown based on performance -->
+
+        <!-- Warehouse A -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                In the number <strong>67,832</strong>, what place is the <strong>8</strong> in?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'A', false)">A) Tens</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'B', true)">B) Hundreds</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'C', false)">C) Thousands</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'D', false)">D) Ten-thousands</button>
+            </div>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse B -->
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                In the number <strong>9,254.16</strong>, what digit is in the <strong>thousands</strong> place?
+            </div>
+            <input type="text" id="warehouse-b-input" placeholder="Enter the digit">
+            <button onclick="checkTextAnswer('warehouse-b', '9')">Submit Answer</button>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse C -->
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                In the number <strong>321.905</strong>, what place is the <strong>0</strong> in?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'A', false)">A) Ones</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'B', false)">B) Tenths</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'C', true)">C) Hundredths</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'D', false)">D) Thousandths</button>
+            </div>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse D -->
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                In the number <strong>4,587,210</strong>, what place is the <strong>5</strong> in?
+            </div>
+            <input type="text" id="warehouse-d-input" placeholder="Enter place value">
+            <button onclick="checkTextAnswer('warehouse-d', 'hundred-thousands')">Submit Answer</button>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse E -->
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                In the number <strong>73.4821</strong>, what digit is in the <strong>ten-thousandths</strong> place?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'A', true)">A) 1</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'B', false)">B) 2</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'C', false)">C) 8</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'D', false)">D) 4</button>
+            </div>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="card" id="completion">
+            <div class="completion-message">
+                <h1>🎉 Excellent Work, Linda! 🎉</h1>
+                <h2>You've completed Concept 1: Place Value!</h2>
+            </div>
+
+            <div class="stats-box" id="final-stats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <p style="font-size: 1.15em; margin: 25px 0;">You've mastered identifying where digits sit in numbers - from millions down to ten-thousandths! This is a fundamental skill you'll use throughout Pre-Algebra and beyond.</p>
+
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Next Step:</h3>
+                <p style="font-size: 1.1em;">Great job! Now go to Concepts 3-5 using the link I sent you.</p>
+                <p style="margin-top: 15px; font-size: 0.95em;"><em>(Or if you want to tell me you finished, click the button below!)</em></p>
+            </div>
+
+            <button onclick="tellBernard()" style="margin-right: 10px;">✉️ Tell Bernard I Finished!</button>
+            <button onclick="location.reload()">🔄 Review This Concept Again</button>
+        </div>
+
+    </div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        // Student Configuration
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-1-place-value';
+
+        // Session Data
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        // Warehouse problem queue
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        // Navigate to next card
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+                // Default to completion if card doesn't exist
+                document.getElementById('completion').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        // Check multiple choice answer
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            // Record answer
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            // Update stats
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                // Main path questions
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            // Visual feedback
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            // Determine next card
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                // Linda encouragement every 4-6 correct answers
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                // Route to next question
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    // After r2, go to r3
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    // After remediation r3, go to next main question
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                // INCORRECT ANSWER
+                if (questionId.includes('-r')) {
+                    // They got a remediation question wrong
+                    // Show the answer and let them continue
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        // After failing r3, still move on to next question
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    // Main path question wrong - go to remediation
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Check text input answer
+        window.checkTextAnswer = function(questionId, correctAnswer) {
+            const inputId = questionId + '-input';
+            const input = document.getElementById(inputId);
+            const userAnswer = input.value.trim().toLowerCase().replace(/\s+/g, '-').replace('place', '').replace(/s$/, '');
+            const normalizedCorrect = correctAnswer.toLowerCase().replace(/\s+/g, '-').replace('place', '').replace(/s$/, '');
+            
+            const isCorrect = userAnswer === normalizedCorrect || 
+                             userAnswer === normalizedCorrect.replace('-', '') ||
+                             (correctAnswer === '9' && userAnswer === '9');
+
+            // Record answer
+            const answerRecord = {
+                question: questionId,
+                answer: input.value,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            // Update stats
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            // Visual feedback
+            input.disabled = true;
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            let nextCardId = '';
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                input.style.borderColor = '#27ae60';
+                
+                // Linda encouragement
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                // Route to next
+                if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                // INCORRECT
+                input.style.borderColor = '#e74c3c';
+                
+                if (questionId.includes('-r')) {
+                    // Remediation question wrong - show answer and continue
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e67e22; color: white;">The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    // Main path wrong - go to remediation
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e74c3c;">Let's review! The correct answer is: <strong>${correctAnswer}</strong></div>`;
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Determine warehouse start based on performance
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            
+            // Build warehouse queue
+            warehouseQueue = [...warehouseProblems];
+
+            // Decide how many warehouse problems to show
+            if (score === 5) {
+                // Perfect score: 2 problems
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                // Good score: 3 problems
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                // 3 or fewer: 5 problems
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'completion';
+        }
+
+        // Get next warehouse problem
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                return 'completion';
+            }
+        }
+
+        // Show completion stats
+        window.addEventListener('load', function() {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'completion' && mutation.target.classList.contains('active')) {
+                        showCompletionStats();
+                    }
+                });
+            });
+
+            const completionCard = document.getElementById('completion');
+            if (completionCard) {
+                observer.observe(completionCard, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function showCompletionStats() {
+            sessionData.completed = true;
+            sessionData.endTime = new Date().toISOString();
+            
+            const totalQuestions = sessionData.mainPathCorrect + sessionData.mainPathIncorrect;
+            const percentage = Math.round((sessionData.mainPathCorrect / totalQuestions) * 100);
+            
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.mainPathCorrect}/${totalQuestions}</div>
+                    <div class="stat-label">Questions Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.warehouseCompleted.length}</div>
+                    <div class="stat-label">Bonus Problems</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.remediationUsed.length}</div>
+                    <div class="stat-label">Reviews Needed</div>
+                </div>
+            `;
+            
+            document.getElementById('final-stats').innerHTML = statsHTML;
+            saveProgress();
+        }
+
+        // Tell Bernard button
+        window.tellBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Concept 1: Place Value!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished Concept 1: Place Value in the math cascade!\n\nMy score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nThanks,\nLinda`);
+            window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        };
+
+        // Initial save
+        saveProgress();
+    
+
+        // Auto-notify once the completion stats are shown
+        (function() {
+            const _orig = window.showCompletionStats;
+            if (typeof _orig === "function") {
+                window.showCompletionStats = function() {
+                    const r = _orig.apply(this, arguments);
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                    return r;
+                };
+            }
+        })();
+        
+    </script>
+</body>
+</html>

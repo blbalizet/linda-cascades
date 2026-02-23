@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 3: Rounding & Estimating - Linda's Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .rounding-visual {
+            background: #fff;
+            border: 2px solid #34495e;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .number-large {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 15px 0;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #3498db;
+            margin: 10px 0;
+        }
+
+        .step-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 3px solid #3498db;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.15em;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #34495e;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        td {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>What is Rounding?</h1>
+            <p><strong>Rounding</strong> means making a number simpler while keeping its value close to what it was.</p>
+            
+            <div class="example-box">
+                <p><strong>Examples of Rounding:</strong></p>
+                <ul>
+                    <li><strong>48</strong> is about <strong>50</strong></li>
+                    <li><strong>811</strong> is about <strong>800</strong></li>
+                    <li><strong>$14.95</strong> is about <strong>$15</strong></li>
+                    <li><strong>395 pounds</strong> is about <strong>400 pounds</strong></li>
+                    <li><strong>24 years old</strong> is about <strong>20 years old</strong></li>
+                </ul>
+            </div>
+
+            <p>We round numbers to make them easier to work with in our heads!</p>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>The Rounding Rule</h1>
+            <p>Here's the simple rule for rounding:</p>
+            
+            <div class="rounding-visual">
+                <div class="number-large">Look at the digit to the RIGHT</div>
+                <div class="arrow">↓</div>
+                <div class="step-box">
+                    <div class="step-title">If it's 0, 1, 2, 3, or 4:</div>
+                    <p>Keep your number the same (round DOWN)</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-title">If it's 5, 6, 7, 8, or 9:</div>
+                    <p>Round your number UP</p>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Step-by-Step Rounding</h1>
+            <p>Let's round <strong>24.024</strong> to the nearest <strong>tens place</strong>.</p>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Find the place you're rounding to</div>
+                <div class="rounding-visual">
+                    <div class="number-large">2<span class="highlight">4</span>.024</div>
+                    <p>The <strong>2</strong> is in the tens place</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Look at the digit to the RIGHT</div>
+                <div class="rounding-visual">
+                    <div class="number-large">2<span class="highlight">4</span>.<span style="color: #3498db;">0</span>24</div>
+                    <p>The digit to the right is <strong style="color: #3498db;">0</strong></p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 3: Decide and round!</div>
+                <p>Since <strong>0</strong> is less than 5, we keep the 2 the same.</p>
+                <div class="rounding-visual">
+                    <div class="number-large">24.024 → <span style="color: #27ae60;">20</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>What is Estimating?</h1>
+            <p><strong>Estimating</strong> means finding a value close enough to the right answer, usually using mental math.</p>
+            <p>We use rounding to help us estimate!</p>
+            
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Real-World Uses:</h3>
+                <ul>
+                    <li><strong>Shopping:</strong> "Do I have enough money?"</li>
+                    <li><strong>Cooking:</strong> "About how many servings?"</li>
+                    <li><strong>Time:</strong> "Roughly how long will this take?"</li>
+                    <li><strong>Distance:</strong> "Approximately how far is it?"</li>
+                </ul>
+            </div>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Using Rounding to Estimate</h1>
+            <p>We can estimate answers by rounding first, then calculating!</p>
+            
+            <table>
+                <tr>
+                    <th>Question</th>
+                    <th>Rounded Question</th>
+                    <th>Estimate</th>
+                </tr>
+                <tr>
+                    <td>348 - 49 = ?</td>
+                    <td>350 - 50 = ?</td>
+                    <td>About 300</td>
+                </tr>
+                <tr>
+                    <td>35 × 9 = ?</td>
+                    <td>35 × 10 = ?</td>
+                    <td>About 350</td>
+                </tr>
+                <tr>
+                    <td>17.3 + 12.6 = ?</td>
+                    <td>20 + 10 = ?</td>
+                    <td>About 30</td>
+                </tr>
+                <tr>
+                    <td>999 ÷ 208 = ?</td>
+                    <td>1000 ÷ 200 = ?</td>
+                    <td>About 5</td>
+                </tr>
+            </table>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 1 (Answer Given) -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                Round <strong>73</strong> to the nearest ten.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 70</strong></p>
+                <div class="rounding-visual">
+                    <p>The tens digit is <strong>7</strong></p>
+                    <p>Look right: <strong>3</strong> (less than 5)</p>
+                    <p>Keep it the same!</p>
+                    <div class="number-large">73 → 70</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 2 (Answer Given) -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                Round <strong>387</strong> to the nearest hundred.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 400</strong></p>
+                <div class="rounding-visual">
+                    <p>The hundreds digit is <strong>3</strong></p>
+                    <p>Look right: <strong>8</strong> (5 or more!)</p>
+                    <p>Round UP!</p>
+                    <div class="number-large">387 → 400</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 3 (Answer Given) -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Practice Example 3</h1>
+            <div class="question">
+                Estimate: <strong>492 + 318 = ?</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: About 800</strong></p>
+                <div class="rounding-visual">
+                    <p>Round 492 to nearest hundred: <strong>500</strong></p>
+                    <p>Round 318 to nearest hundred: <strong>300</strong></p>
+                    <p>Add the rounded numbers:</p>
+                    <div class="number-large">500 + 300 = 800</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 4 (Answer Given) -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 3: Rounding and Estimating</div>
+            <h1>Practice Example 4</h1>
+            <div class="question">
+                Round <strong>5,642</strong> to the nearest thousand.
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 6,000</strong></p>
+                <div class="rounding-visual">
+                    <p>The thousands digit is <strong>5</strong></p>
+                    <p>Look right: <strong>6</strong> (5 or more!)</p>
+                    <p>Round UP!</p>
+                    <div class="number-large">5,642 → 6,000</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- QUESTION 1 (Multiple Choice) -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 3: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                Round <strong>387</strong> to the nearest hundred.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', false)">A) 300</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', true)">B) 400</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'C', false)">C) 380</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'D', false)">D) 390</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Let's round 387 to the nearest hundred</strong>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Find the hundreds place</div>
+                <div class="rounding-visual">
+                    <div class="number-large"><span class="highlight">3</span>87</div>
+                    <p>The <strong>3</strong> is in the hundreds place</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Look to the right</div>
+                <div class="rounding-visual">
+                    <div class="number-large">3<span style="color: #3498db;">8</span>7</div>
+                    <p>The digit to the right is <strong style="color: #3498db;">8</strong></p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 3: Decide!</div>
+                <p>Since <strong>8</strong> is 5 or more, we round UP!</p>
+                <div class="rounding-visual">
+                    <div class="number-large">387 → <span style="color: #27ae60;">400</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q1 REMEDIATION 2 -->
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with support!</h2>
+            <div class="question">
+                Round <strong>562</strong> to the nearest hundred.
+            </div>
+
+            <div class="example-box">
+                <p>Hundreds digit: <strong>5</strong></p>
+                <p>Digit to the right: <strong>6</strong></p>
+                <p>Is 6 five or more? <strong>YES!</strong> So round UP.</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', false)">A) 500</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', true)">B) 600</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'C', false)">C) 560</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 3 -->
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                Round <strong>743</strong> to the nearest hundred.
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', false)">A) 700</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', true)">B) 800</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'C', false)">C) 740</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'D', false)">D) 750</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 (Fill in Blank) -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 3: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                Round <strong>5,642</strong> to the nearest thousand.
+            </div>
+            <p>Type your answer as a number:</p>
+            <input type="number" id="q2-input" placeholder="Enter number (e.g., 6000)">
+            <button onclick="checkNumberAnswer('q2', 6000)">Submit Answer</button>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Rounding to the nearest thousand</strong>
+            </div>
+            
+            <p>For <strong>5,642</strong>:</p>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Find the thousands place</div>
+                <div class="rounding-visual">
+                    <div class="number-large"><span class="highlight">5</span>,642</div>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Look to the right</div>
+                <div class="rounding-visual">
+                    <div class="number-large">5,<span style="color: #3498db;">6</span>42</div>
+                    <p>The digit is <strong style="color: #3498db;">6</strong> (5 or more!)</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 3: Round UP!</div>
+                <div class="rounding-visual">
+                    <div class="number-large">5,642 → <span style="color: #27ae60;">6,000</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q2 REMEDIATION 2 -->
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with support</h2>
+            <div class="question">
+                Round <strong>3,218</strong> to the nearest thousand.
+            </div>
+
+            <div class="example-box">
+                <p>Thousands digit: <strong>3</strong></p>
+                <p>Digit to the right: <strong>2</strong></p>
+                <p>Is 2 five or more? <strong>NO!</strong> So keep it the same.</p>
+            </div>
+
+            <input type="number" id="q2-r2-input" placeholder="Enter number">
+            <button onclick="checkNumberAnswer('q2-r2', 3000)">Submit Answer</button>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 3 -->
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without help now!</h2>
+            <div class="question">
+                Round <strong>7,891</strong> to the nearest thousand.
+            </div>
+
+            <input type="number" id="q2-r3-input" placeholder="Enter number">
+            <button onclick="checkNumberAnswer('q2-r3', 8000)">Submit Answer</button>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 (Multiple Choice) -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 3: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                Round <strong>78.91</strong> to the nearest ten.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3', 'A', false)">A) 70</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'B', true)">B) 80</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'C', false)">C) 79</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'D', false)">D) 78</button>
+            </div>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Rounding decimals to the nearest ten</strong>
+            </div>
+            
+            <p>For <strong>78.91</strong>:</p>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Find the tens place</div>
+                <div class="rounding-visual">
+                    <div class="number-large"><span class="highlight">7</span>8.91</div>
+                    <p>The <strong>7</strong> is in the tens place</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Look to the right</div>
+                <div class="rounding-visual">
+                    <div class="number-large">7<span style="color: #3498db;">8</span>.91</div>
+                    <p>The digit is <strong style="color: #3498db;">8</strong> (5 or more!)</p>
+                </div>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 3: Round UP!</div>
+                <div class="rounding-visual">
+                    <div class="number-large">78.91 → <span style="color: #27ae60;">80</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q3 REMEDIATION 2 -->
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with chart support</h2>
+            <div class="question">
+                Round <strong>43.28</strong> to the nearest ten.
+            </div>
+
+            <div class="example-box">
+                <p>Tens digit: <strong>4</strong></p>
+                <p>Digit to the right: <strong>3</strong></p>
+                <p>Is 3 five or more? <strong>NO!</strong> Keep it the same.</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'A', true)">A) 40</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'B', false)">B) 50</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'C', false)">C) 43</button>
+            </div>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 3 -->
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>No chart - you've got this!</h2>
+            <div class="question">
+                Round <strong>92.47</strong> to the nearest ten.
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'A', true)">A) 90</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'B', false)">B) 100</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'C', false)">C) 92</button>
+            </div>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 (Fill in Blank - Estimation) -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 3: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                Estimate: <strong>492 + 318 = ?</strong>
+            </div>
+            <p>Round each number to the nearest hundred, then add.</p>
+            <input type="number" id="q4-input" placeholder="Enter your estimate">
+            <button onclick="checkNumberAnswer('q4', 800)">Submit Answer</button>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Using rounding to estimate</strong>
+            </div>
+            
+            <p>For <strong>492 + 318</strong>:</p>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Round each number</div>
+                <p>492 rounded to nearest hundred: <strong>500</strong></p>
+                <p>318 rounded to nearest hundred: <strong>300</strong></p>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Add the rounded numbers</div>
+                <div class="rounding-visual">
+                    <div class="number-large">500 + 300 = <span style="color: #27ae60;">800</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q4 REMEDIATION 2 -->
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try building this one</h2>
+            <div class="question">
+                Estimate: <strong>678 + 221 = ?</strong>
+            </div>
+
+            <div class="example-box">
+                <p>678 rounded to nearest hundred: <strong>700</strong></p>
+                <p>221 rounded to nearest hundred: <strong>200</strong></p>
+                <p>Add them: ?</p>
+            </div>
+
+            <input type="number" id="q4-r2-input" placeholder="Enter your estimate">
+            <button onclick="checkNumberAnswer('q4-r2', 900)">Submit Answer</button>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 3 -->
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                Estimate: <strong>542 + 389 = ?</strong>
+            </div>
+
+            <input type="number" id="q4-r3-input" placeholder="Enter your estimate">
+            <button onclick="checkNumberAnswer('q4-r3', 900)">Submit Answer</button>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 (Multiple Choice - Estimation with multiplication) -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 3: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                Estimate: <strong>88 × 21 = ?</strong>
+            </div>
+            <p>Round each number to the nearest ten, then multiply.</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', false)">A) About 1,600</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', true)">B) About 1,800</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'C', false)">C) About 2,000</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'D', false)">D) About 2,200</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Estimating with multiplication</strong>
+            </div>
+            
+            <p>For <strong>88 × 21</strong>:</p>
+            
+            <div class="step-box">
+                <div class="step-title">Step 1: Round each number</div>
+                <p>88 rounded to nearest ten: <strong>90</strong></p>
+                <p>21 rounded to nearest ten: <strong>20</strong></p>
+            </div>
+
+            <div class="step-box">
+                <div class="step-title">Step 2: Multiply the rounded numbers</div>
+                <div class="rounding-visual">
+                    <div class="number-large">90 × 20 = <span style="color: #27ae60;">1,800</span></div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q5 REMEDIATION 2 -->
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with multiplication</h2>
+            <div class="question">
+                Estimate: <strong>72 × 38 = ?</strong>
+            </div>
+
+            <div class="example-box">
+                <p>72 rounded to nearest ten: <strong>70</strong></p>
+                <p>38 rounded to nearest ten: <strong>40</strong></p>
+                <p>Multiply: 70 × 40 = ?</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', false)">A) About 2,400</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', true)">B) About 2,800</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'C', false)">C) About 3,000</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 3 -->
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Last one!</h2>
+            <div class="question">
+                Estimate: <strong>63 × 29 = ?</strong>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', false)">A) About 1,500</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', true)">B) About 1,800</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'C', false)">C) About 2,100</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'D', false)">D) About 2,400</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS -->
+
+        <!-- Warehouse A -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Round <strong>246</strong> to the nearest hundred.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'A', true)">A) 200</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'B', false)">B) 300</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'C', false)">C) 250</button>
+            </div>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse B -->
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Round <strong>3,475</strong> to the nearest thousand.
+            </div>
+            <input type="number" id="warehouse-b-input" placeholder="Enter number">
+            <button onclick="checkNumberAnswer('warehouse-b', 3000)">Submit Answer</button>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse C -->
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Estimate: <strong>212 - 89 = ?</strong>
+            </div>
+            <p>Round to the nearest hundred, then subtract.</p>
+            <input type="number" id="warehouse-c-input" placeholder="Enter your estimate">
+            <button onclick="checkNumberAnswer('warehouse-c', 100)">Submit Answer</button>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse D -->
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Round <strong>54.7</strong> to the nearest ten.
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'A', false)">A) 50</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'B', true)">B) 55</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-d', 'C', false)">C) 60</button>
+            </div>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse E -->
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Estimate: <strong>48 × 9 = ?</strong>
+            </div>
+            <p>Round to the nearest ten, then multiply.</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'A', false)">A) About 400</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'B', true)">B) About 500</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'C', false)">C) About 450</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'D', false)">D) About 550</button>
+            </div>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="card" id="completion">
+            <div class="completion-message">
+                <h1>🎉 Excellent Work, Linda! 🎉</h1>
+                <h2>You've completed Concept 3: Rounding and Estimating!</h2>
+            </div>
+
+            <div class="stats-box" id="final-stats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <p style="font-size: 1.15em; margin: 25px 0;">You've mastered rounding and estimating - essential skills for quick mental math and real-world problem solving!</p>
+
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Next Step:</h3>
+                <p style="font-size: 1.1em;">Great job! Now go to Concepts 4-7 using the link I sent you.</p>
+                <p style="margin-top: 15px; font-size: 0.95em;"><em>(Or if you want to tell me you finished, click the button below!)</em></p>
+            </div>
+
+            <button onclick="tellBernard()" style="margin-right: 10px;">✉️ Tell Bernard I Finished!</button>
+            <button onclick="location.reload()">🔄 Review This Concept Again</button>
+        </div>
+
+    </div>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        // Student Configuration
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-3-rounding-estimating';
+
+        // Session Data
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        // Warehouse problem queue
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        // Navigate to next card
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+                document.getElementById('completion').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        // Check multiple choice answer
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22; color: white;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c; color: white;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Check number input answer
+        window.checkNumberAnswer = function(questionId, correctAnswer) {
+            const inputId = questionId + '-input';
+            const input = document.getElementById(inputId);
+            const userAnswer = parseInt(input.value);
+            
+            const isCorrect = userAnswer === correctAnswer;
+
+            const answerRecord = {
+                question: questionId,
+                answer: userAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            input.disabled = true;
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            let nextCardId = '';
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                input.style.borderColor = '#27ae60';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                input.style.borderColor = '#e74c3c';
+                
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e67e22; color: white;">The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e74c3c; color: white;">Let's review! The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            warehouseQueue = [...warehouseProblems];
+
+            if (score === 5) {
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'completion';
+        }
+
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                return 'completion';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'completion' && mutation.target.classList.contains('active')) {
+                        showCompletionStats();
+                    }
+                });
+            });
+
+            const completionCard = document.getElementById('completion');
+            if (completionCard) {
+                observer.observe(completionCard, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function showCompletionStats() {
+            sessionData.completed = true;
+            sessionData.endTime = new Date().toISOString();
+            
+            const totalQuestions = sessionData.mainPathCorrect + sessionData.mainPathIncorrect;
+            const percentage = Math.round((sessionData.mainPathCorrect / totalQuestions) * 100);
+            
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.mainPathCorrect}/${totalQuestions}</div>
+                    <div class="stat-label">Questions Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.warehouseCompleted.length}</div>
+                    <div class="stat-label">Bonus Problems</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.remediationUsed.length}</div>
+                    <div class="stat-label">Reviews Needed</div>
+                </div>
+            `;
+            
+            document.getElementById('final-stats').innerHTML = statsHTML;
+            saveProgress();
+        }
+
+        window.tellBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Concept 3: Rounding & Estimating!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished Concept 3: Rounding and Estimating!\n\nMy score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nThanks,\nLinda`);
+            window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        };
+
+        saveProgress();
+    
+
+        // Auto-notify once the completion stats are shown
+        (function() {
+            const _orig = window.showCompletionStats;
+            if (typeof _orig === "function") {
+                window.showCompletionStats = function() {
+                    const r = _orig.apply(this, arguments);
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                    return r;
+                };
+            }
+        })();
+        
+    </script>
+</body>
+</html>

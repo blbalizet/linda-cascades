@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Linda - Unit 1 Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome-banner h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .graduation-cap {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .concept-menu {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .concept-link {
+            display: block;
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #34495e;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .concept-link:hover {
+            transform: translateX(8px);
+            border-left-color: #e67e22;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .concept-link.completed {
+            border-left-color: #27ae60;
+            background: #d4edda;
+        }
+
+        .checkmark {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #27ae60;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .dashboard-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            display: inline-block;
+            padding: 18px 40px;
+            text-decoration: none;
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            margin: 20px 0;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        video {
+            max-width: 100%;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-caption {
+            text-align: center;
+            font-size: 0.95em;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- CARD 1: WELCOME -->
+        <div class="card active" id="card-1">
+            <div class="welcome-banner">
+                <div class="graduation-cap">🎓</div>
+                <h1>Welcome, Linda!</h1>
+            </div>
+            
+            <p>I'm so excited that you're jumping in with both feet! This interactive introduction will help you get ready for Unit 1 of Mr. Louis' Pre-Algebra A+ class.</p>
+            
+            <p>Work through these seven concepts before starting your first assignment, and at the end I'll show you exactly where to go next.</p>
+            
+            <p><strong>You got this, so let's do this!</strong></p>
+            
+            <div class="signature">- Bernard</div>
+            
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- CARD 2: WHAT THIS IS - PART 1 -->
+        <div class="card" id="card-2">
+            <h1>Here's How This Works</h1>
+            
+            <div class="highlight-box">
+                <p><strong>This is NOT your whole course.</strong> In fact, it's not your course at all.</p>
+                
+                <p>This is just an interactive introduction to Unit 1.</p>
+            </div>
+            
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- CARD 3: WHAT THIS IS - PART 2 -->
+        <div class="card" id="card-3">
+            <h1>Just a Preview</h1>
+            
+            <p>Think of it as a more engaging version of the first reading assignment. And it's just something I whipped up.</p>
+            
+            <p>It isn't graded, but I hope that it WILL make the class easier and the concepts stickier.</p>
+            
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- CARD 4: SCHOOLOGY ASSIGNMENTS -->
+        <div class="card" id="card-4">
+            <h1>You Still Have Regular Assignments</h1>
+            
+            <p>Speaking of concepts, after you finish these seven concepts, you'll still need to complete all the regular Unit 1 assignments in Schoology (through the Updates page).</p>
+            
+            <p><strong>Those include:</strong></p>
+            
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- CARD 5: ASSIGNMENT LIST -->
+        <div class="card" id="card-5">
+            <h1>Your Schoology Assignments</h1>
+            
+            <ul>
+                <li>Unit 1 Introduction</li>
+                <li>Pre-Test</li>
+                <li>Lessons 1.1-1.5</li>
+                <li>Vocabulary quiz</li>
+                <li>Unit 1 Test</li>
+            </ul>
+            
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- CARD 6: IT'S OKAY TO GET THINGS WRONG -->
+        <div class="card" id="card-6">
+            <h1>The Important Part</h1>
+            
+            <div class="info-box">
+                <p>If you get some questions wrong in this thing (I call it a cascade, but you can call it whatever you like)—or even ALL wrong—that's totally fine!</p>
+                
+                <p><strong>This is practice. This is preview.</strong></p>
+                
+                <p>The real learning happens when you work through the actual assignments afterward.</p>
+            </div>
+            
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- CARD 7: CALCULATOR INFO - PART 1 -->
+        <div class="card" id="card-7">
+            <h1>About Your Calculator</h1>
+            
+            <p>You have a calculator built into every math cascade, but you can also use Windows Calculator when you're actually in your Schoology class (or any time you need a calculator at your computer).</p>
+            
+            <p>You can use your phone calculator, of course, but if you want it all on your computer, here's how to set it up!</p>
+            
+            <button onclick="nextCard('card-8')">Show Me How</button>
+        </div>
+
+        <!-- CARD 8: CALCULATOR VIDEO -->
+        <div class="card" id="card-8">
+            <h1>Setting Up Windows Calculator</h1>
+            
+            <p>Search for "calculator" in the search bar at the bottom of your screen. When it opens, you can use it right away!</p>
+            
+            <p><strong>To keep it handy:</strong> Right-click on the calculator icon in the taskbar and select "Pin to taskbar". Then it'll always be there when you need it!</p>
+            
+            <video controls>
+                <source src="Recording_pin_to_taskbar.mp4" type="video/mp4">
+                Your browser doesn't support video playback.
+            </video>
+            
+            <p class="video-caption">Watch how to pin Calculator to your taskbar</p>
+            
+            <div class="success-box">
+                <p>Once it's pinned, it'll always be there when you need it. Use whichever calculator feels easier - they both work great!</p>
+            </div>
+            
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- CARD 9: POMODORO TIMER - PART 1 -->
+        <div class="card" id="card-9">
+            <h1>About the Timer 🍅</h1>
+            
+            <p>You'll notice timer buttons at the top of each cascade.</p>
+            
+            <p>Some people focus better using the <strong>Pomodoro Technique</strong> - work for 25 minutes, break for 5, repeat. After 4 rounds, take a 15-minute break.</p>
+            
+            <div class="highlight-box">
+                <p><strong>This is totally optional!</strong> Use it if it helps, ignore it if it doesn't.</p>
+            </div>
+            
+            <button onclick="nextCard('card-10')">Tell Me More</button>
+        </div>
+
+        <!-- CARD 10: POMODORO TIMER - PART 2 -->
+        <div class="card" id="card-10">
+            <h1>How to Use the Timer</h1>
+            
+            <p>You can:</p>
+            
+            <ul style="list-style: none; margin-left: 0;">
+                <li>🍅 Use the Pomodoro timers (25/5/15 minutes)</li>
+                <li>⏱️ Set your own custom time</li>
+                <li>🚫 Not use timers at all!</li>
+            </ul>
+            
+            <div class="info-box">
+                <p><strong>Background timer tip:</strong> You can start a timer in this cascade, then switch to Schoology to do your work. When time's up, the tab title will flash "⏰ TIME'S UP!" so you'll notice it!</p>
+            </div>
+            
+            <p>If you like Pomodoro and want it on your phone or computer, <a href="https://pomofocus.io" target="_blank">here's a good app</a>.</p>
+            
+            <p><strong>The goal is to help YOU focus. Whatever works for you is perfect.</strong></p>
+            
+            <button onclick="nextCard('card-11')">Continue</button>
+        </div>
+
+        <!-- CARD 11: FEEDBACK -->
+        <div class="card" id="card-11">
+            <h1>Your Feedback Matters</h1>
+            
+            <p>This is brand new, and I'm building it specifically for you. The more you tell me about your experience, the better I can make it—not just for you, but for other students in other classes too.</p>
+            
+            <div class="success-box">
+                <p><strong>Please stay in touch! Let me know:</strong></p>
+                <ul>
+                    <li>"This is too hard"</li>
+                    <li>"This is too easy"</li>
+                    <li>"This takes too long for what it offers"</li>
+                    <li>"Page X won't load"</li>
+                    <li>"This part helped, this part didn't"</li>
+                </ul>
+            </div>
+            
+            <p>Honest feedback makes this better for everyone. Don't hold back! Send me TEAMS messages, send me texts, emails. Whatever you like.</p>
+            
+            <button onclick="nextCard('card-12')">Continue</button>
+        </div>
+
+        <!-- CARD 12: WHY START HERE -->
+        <div class="card" id="card-12">
+            <h1>A Better Way to Begin</h1>
+            
+            <p>You could just jump into the assignments and figure things out as you go.</p>
+            
+            <p>But starting with this interactive introduction gives you:</p>
+            
+            <div class="success-box">
+                <ul style="margin-left: 0; list-style: none;">
+                    <li>✓ Hands-on practice before the graded work</li>
+                    <li>✓ Instant feedback so you know where you stand</li>
+                    <li>✓ A chance to review concepts at your own pace</li>
+                    <li>✓ Confidence going into the actual assignments</li>
+                </ul>
+            </div>
+            
+            <p><strong>Think of this as your warm-up before the curtain drops or the game starts.</strong></p>
+            
+            <button onclick="nextCard('card-13')">Continue</button>
+        </div>
+
+        <!-- CARD 13: WHAT COMES NEXT -->
+        <div class="card" id="card-13">
+            <h1>After You Finish</h1>
+            
+            <p>When you complete all seven concepts, I'll tell you exactly what to do next in Schoology.</p>
+            
+            <div class="info-box">
+                <p><strong>Important:</strong> Access all Unit 1 assignments through the <strong>Updates</strong> page (the default page when you open the class). Click on <strong>Unit 1</strong>, NOT "Course Introduction."</p>
+            </div>
+            
+            <p><strong>And if this works well? I'll have a Unit 2 cascade ready for you when you get there!</strong></p>
+            
+            <button onclick="nextCard('card-14')">Continue</button>
+        </div>
+
+        <!-- CARD 14: CONCEPT MENU -->
+        <div class="card" id="card-14">
+            <h1>Your Unit 1 Roadmap</h1>
+            
+            <p>Here are your seven concepts. You can work through them in order, or jump around if you prefer. The dashboard tracks your progress every step of the way.</p>
+            
+            <div class="concept-menu">
+                <h2 style="margin-bottom: 20px;">📚 Unit 1 Concepts</h2>
+                <div id="concept-list" class="loading">Loading your progress...</div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://linda-dashboard.netlify.app" class="dashboard-btn">
+                    📊 View My Progress Dashboard
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script>
+        // Firebase Configuration (Simple - Database URL only)
+        firebase.initializeApp({
+            databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com"
+        });
+        
+        const database = firebase.database();
+
+        const concepts = [
+            { id: 'concept-1-place-value', name: 'Concept 1 - Place Value', url: 'concept-1-place-value.html' },
+            { id: 'concept-2-check-writing', name: 'Concept 2 - Check Writing', url: 'concept-2-check-writing.html' },
+            { id: 'concept-3-rounding-estimating', name: 'Concept 3 - Rounding & Estimating', url: 'concept-3-rounding-estimating.html' },
+            { id: 'concept-4-integers-absolute-value', name: 'Concept 4 - Comparing Integers & Absolute Value', url: 'concept-4-integers-absolute-value.html' },
+            { id: 'concept-5-operations-integers', name: 'Concept 5 - Operations on Integers', url: 'concept-5-operations-integers.html' },
+            { id: 'concept-6-prime-factorization', name: 'Concept 6 - Prime & Composite Numbers', url: 'concept-6-prime-factorization.html' },
+            { id: 'concept-7-divisibility-rules', name: 'Concept 7 - Divisibility Rules', url: 'concept-7-divisibility-rules.html' }
+        ];
+
+        // Navigation function
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById(cardId).classList.add('active');
+            window.scrollTo(0, 0);
+            
+            if (cardId === 'card-14') {
+                loadConceptProgress();
+            }
+        };
+
+        // Load and display concept progress
+        async function loadConceptProgress() {
+            const conceptList = document.getElementById('concept-list');
+            
+            try {
+                const listHTML = [];
+                
+                for (const concept of concepts) {
+                    const conceptRef = database.ref(`students/linda/math/${concept.id}`);
+                    const snapshot = await conceptRef.once('value');
+                    
+                    let isCompleted = false;
+                    if (snapshot.exists()) {
+                        const sessions = snapshot.val();
+                        for (const sessionId in sessions) {
+                            if (sessions[sessionId].completed === true) {
+                                isCompleted = true;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    const completedClass = isCompleted ? 'completed' : '';
+                    const checkmark = isCompleted ? '<span class="checkmark">✓</span>' : '';
+                    
+                    listHTML.push(`
+                        <a href="${concept.url}" class="concept-link ${completedClass}">
+                            ${concept.name}
+                            ${checkmark}
+                        </a>
+                    `);
+                }
+                
+                conceptList.innerHTML = listHTML.join('');
+                
+            } catch (error) {
+                console.error('Error loading progress:', error);
+                conceptList.innerHTML = concepts.map(concept => `
+                    <a href="${concept.url}" class="concept-link">
+                        ${concept.name}
+                    </a>
+                `).join('');
+            }
+        }
+    </script>
+</body>
+</html>

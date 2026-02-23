@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept 4: Integers & Absolute Value - Linda's Math Cascade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            margin-bottom: 20px;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .concept-title {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 1.05em;
+        }
+
+        .example-box {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #e67e22;
+        }
+
+        .number-line {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 2px solid #34495e;
+            text-align: center;
+        }
+
+        .number-line-svg {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .comparison-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .comparison-large {
+            font-size: 3em;
+            font-weight: bold;
+            color: #e67e22;
+            margin: 15px 0;
+        }
+
+        .symbol-box {
+            display: inline-block;
+            background: #34495e;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .absolute-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            margin: 15px 0;
+        }
+
+        .question {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            background: white;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ecf0f1;
+            transform: translateX(8px);
+            border-color: #e67e22;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.15em;
+            border: 3px solid #34495e;
+            border-radius: 10px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        button {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.15em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .encouragement {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            animation: pulse 0.6s ease-in-out;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db 0%, #2ecc71 100%);
+            transition: width 0.5s ease;
+            border-radius: 5px;
+        }
+
+        .remediation-note {
+            background: #fff3cd;
+            border-left: 4px solid #e67e22;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #856404;
+            font-size: 1.05em;
+        }
+
+        .feedback-area {
+            margin-top: 20px;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmin(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            margin-top: 8px;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .completion-message h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #e67e22;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #34495e;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+
+        td {
+            background: white;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .rule-box {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- INSTRUCTIONAL CARD 1 -->
+        <div class="card active" id="card-1">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>What are Integers?</h1>
+            <p><strong>Integer</strong> – A number with no fraction parts or decimals.</p>
+            
+            <div class="example-box">
+                <p style="font-size: 1.2em; text-align: center;">
+                    <strong>... -3, -2, -1, 0, 1, 2, 3, ...</strong>
+                </p>
+                <ul style="margin-top: 15px;">
+                    <li>Integers include positive numbers (1, 2, 3...)</li>
+                    <li>Integers include negative numbers (-1, -2, -3...)</li>
+                    <li>Integers include zero (0)</li>
+                    <li>Integers do NOT include fractions or decimals</li>
+                </ul>
+            </div>
+
+            <button onclick="nextCard('card-2')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 2 -->
+        <div class="card" id="card-2">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>The Number Line</h1>
+            <p>We can visualize integers on a number line:</p>
+            
+            <div class="number-line">
+                <svg viewBox="0 0 700 100" class="number-line-svg">
+                    <!-- Horizontal line -->
+                    <line x1="50" y1="50" x2="650" y2="50" stroke="#34495e" stroke-width="3"/>
+                    
+                    <!-- Tick marks and labels -->
+                    <line x1="50" y1="40" x2="50" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="50" y="80" text-anchor="middle" font-size="16" fill="#34495e">-6</text>
+                    
+                    <line x1="150" y1="40" x2="150" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="150" y="80" text-anchor="middle" font-size="16" fill="#34495e">-4</text>
+                    
+                    <line x1="250" y1="40" x2="250" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="250" y="80" text-anchor="middle" font-size="16" fill="#34495e">-2</text>
+                    
+                    <line x1="350" y1="35" x2="350" y2="65" stroke="#e67e22" stroke-width="4"/>
+                    <text x="350" y="80" text-anchor="middle" font-size="18" fill="#e67e22" font-weight="bold">0</text>
+                    
+                    <line x1="450" y1="40" x2="450" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="450" y="80" text-anchor="middle" font-size="16" fill="#34495e">2</text>
+                    
+                    <line x1="550" y1="40" x2="550" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="550" y="80" text-anchor="middle" font-size="16" fill="#34495e">4</text>
+                    
+                    <line x1="650" y1="40" x2="650" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="650" y="80" text-anchor="middle" font-size="16" fill="#34495e">6</text>
+                    
+                    <!-- Labels -->
+                    <text x="150" y="25" text-anchor="middle" font-size="14" fill="#3498db" font-weight="bold">Negative Integers</text>
+                    <text x="550" y="25" text-anchor="middle" font-size="14" fill="#27ae60" font-weight="bold">Positive Integers</text>
+                </svg>
+                
+                <p style="margin-top: 20px;"><strong>Numbers to the LEFT are smaller</strong></p>
+                <p><strong>Numbers to the RIGHT are larger</strong></p>
+            </div>
+
+            <button onclick="nextCard('card-3')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 3 -->
+        <div class="card" id="card-3">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Comparison Symbols</h1>
+            <p>We use symbols to compare numbers:</p>
+            
+            <table>
+                <tr>
+                    <th>Symbol</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">&gt;</span></td>
+                    <td>Greater than</td>
+                    <td>30 &gt; 18</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">&lt;</span></td>
+                    <td>Less than</td>
+                    <td>-30 &lt; -18</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">=</span></td>
+                    <td>Equal to</td>
+                    <td>3 + 1 = 2 + 2</td>
+                </tr>
+            </table>
+
+            <div class="rule-box">
+                <p><strong>Remember:</strong> The symbol "eats" the bigger number!</p>
+                <p style="font-size: 1.3em; margin-top: 10px; text-align: center;">5 <span style="color: #e67e22; font-size: 1.5em;">&gt;</span> 3</p>
+                <p style="text-align: center; font-size: 0.9em;"><em>(The mouth opens toward 5 because 5 is bigger)</em></p>
+            </div>
+
+            <button onclick="nextCard('card-4')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 4 -->
+        <div class="card" id="card-4">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>What is Absolute Value?</h1>
+            <p><strong>Absolute Value</strong> – The distance a number is from zero, always positive.</p>
+            
+            <div class="example-box">
+                <p style="font-size: 1.2em;"><strong>Think of it as removing any negative sign!</strong></p>
+                <div class="comparison-box">
+                    <div class="absolute-value">|-5| = 5</div>
+                    <p>The absolute value of -5 is 5</p>
+                    <p style="margin-top: 15px;"><em>Both -5 and 5 are the same distance from zero!</em></p>
+                </div>
+            </div>
+
+            <div class="number-line">
+                <svg viewBox="0 0 500 120" class="number-line-svg">
+                    <!-- Horizontal line -->
+                    <line x1="50" y1="60" x2="450" y2="60" stroke="#34495e" stroke-width="3"/>
+                    
+                    <!-- Zero -->
+                    <line x1="250" y1="50" x2="250" y2="70" stroke="#e67e22" stroke-width="4"/>
+                    <text x="250" y="90" text-anchor="middle" font-size="18" fill="#e67e22" font-weight="bold">0</text>
+                    
+                    <!-- -5 -->
+                    <line x1="50" y1="50" x2="50" y2="70" stroke="#3498db" stroke-width="3"/>
+                    <text x="50" y="90" text-anchor="middle" font-size="16" fill="#3498db" font-weight="bold">-5</text>
+                    
+                    <!-- 5 -->
+                    <line x1="450" y1="50" x2="450" y2="70" stroke="#3498db" stroke-width="3"/>
+                    <text x="450" y="90" text-anchor="middle" font-size="16" fill="#3498db" font-weight="bold">5</text>
+                    
+                    <!-- Distance arrows -->
+                    <line x1="50" y1="30" x2="250" y2="30" stroke="#e67e22" stroke-width="2" marker-end="url(#arrowhead)"/>
+                    <line x1="250" y1="30" x2="50" y2="30" stroke="#e67e22" stroke-width="2"/>
+                    <text x="150" y="20" text-anchor="middle" font-size="14" fill="#e67e22" font-weight="bold">5 units</text>
+                    
+                    <line x1="250" y1="30" x2="450" y2="30" stroke="#e67e22" stroke-width="2"/>
+                    <line x1="450" y1="30" x2="250" y2="30" stroke="#e67e22" stroke-width="2"/>
+                    <text x="350" y="20" text-anchor="middle" font-size="14" fill="#e67e22" font-weight="bold">5 units</text>
+                </svg>
+            </div>
+
+            <button onclick="nextCard('card-5')">Continue</button>
+        </div>
+
+        <!-- INSTRUCTIONAL CARD 5 -->
+        <div class="card" id="card-5">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Absolute Value Examples</h1>
+            
+            <div class="example-box">
+                <table>
+                    <tr>
+                        <th>Expression</th>
+                        <th>Result</th>
+                        <th>Why?</th>
+                    </tr>
+                    <tr>
+                        <td>|8|</td>
+                        <td>8</td>
+                        <td>Already positive!</td>
+                    </tr>
+                    <tr>
+                        <td>|-16|</td>
+                        <td>16</td>
+                        <td>Remove the negative sign</td>
+                    </tr>
+                    <tr>
+                        <td>|-3 + 10|</td>
+                        <td>7</td>
+                        <td>Solve inside first: -3 + 10 = 7</td>
+                    </tr>
+                    <tr>
+                        <td>|5 - 7|</td>
+                        <td>2</td>
+                        <td>Solve inside: 5 - 7 = -2, then |-2| = 2</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="rule-box">
+                <p><strong>Important Rule:</strong> The answer is only negative if there's a negative sign OUTSIDE the absolute value bars!</p>
+                <div class="comparison-box">
+                    <div class="absolute-value" style="color: #27ae60;">|6 + 10| = 16</div>
+                    <div class="absolute-value" style="color: #e74c3c;">-|6 + 10| = -16</div>
+                </div>
+                <p style="margin-top: 15px;"><em>Treat the absolute value symbols like parentheses - solve inside first!</em></p>
+            </div>
+
+            <button onclick="nextCard('card-6')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 1 (Answer Given) -->
+        <div class="card" id="card-6">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Practice Example 1</h1>
+            <div class="question">
+                Compare: <strong>-10 ____ 0</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: -10 &lt; 0</strong></p>
+                <div class="comparison-box">
+                    <p>On the number line, -10 is to the LEFT of 0</p>
+                    <p style="margin-top: 10px;"><strong>Numbers to the left are smaller!</strong></p>
+                    <div class="comparison-large">-10 &lt; 0</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-7')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 2 (Answer Given) -->
+        <div class="card" id="card-7">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Practice Example 2</h1>
+            <div class="question">
+                Compare: <strong>13 ____ |-13|</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 13 = |-13|</strong></p>
+                <div class="comparison-box">
+                    <p>First, find |-13|:</p>
+                    <div class="absolute-value">|-13| = 13</div>
+                    <p>Now compare:</p>
+                    <div class="comparison-large">13 = 13</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-8')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 3 (Answer Given) -->
+        <div class="card" id="card-8">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Practice Example 3</h1>
+            <div class="question">
+                Find: <strong>|-7|</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 7</strong></p>
+                <div class="comparison-box">
+                    <p>The absolute value removes the negative sign</p>
+                    <div class="absolute-value">|-7| = 7</div>
+                    <p style="margin-top: 10px;"><em>Distance from zero is always positive!</em></p>
+                </div>
+            </div>
+
+            <button onclick="nextCard('card-9')">Continue</button>
+        </div>
+
+        <!-- PRACTICE EXAMPLE 4 (Answer Given) -->
+        <div class="card" id="card-9">
+            <div class="concept-title">Concept 4: Comparing Integers and Absolute Value</div>
+            <h1>Practice Example 4</h1>
+            <div class="question">
+                Compare: <strong>30 + 15 ____ 25 + 25</strong>
+            </div>
+            
+            <div class="example-box">
+                <p style="font-size: 1.3em;"><strong>Answer: 30 + 15 &lt; 25 + 25</strong></p>
+                <div class="comparison-box">
+                    <p>Solve each side first:</p>
+                    <p><strong>30 + 15 = 45</strong></p>
+                    <p><strong>25 + 25 = 50</strong></p>
+                    <p style="margin-top: 15px;">Now compare:</p>
+                    <div class="comparison-large">45 &lt; 50</div>
+                </div>
+            </div>
+
+            <button onclick="nextCard('q1')">Now It's Your Turn!</button>
+        </div>
+
+        <!-- QUESTION 1 (Multiple Choice) -->
+        <div class="card" id="q1">
+            <div class="concept-title">Concept 4: Question 1 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%;"></div>
+            </div>
+            <div class="question">
+                Compare: <strong>-15 ____ -8</strong>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1', 'A', false)">A) -15 &gt; -8</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'B', true)">B) -15 &lt; -8</button>
+                <button class="option-btn" onclick="checkAnswer('q1', 'C', false)">C) -15 = -8</button>
+            </div>
+            <div id="q1-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 1 -->
+        <div class="card" id="q1-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Comparing negative numbers</strong>
+            </div>
+            
+            <p>When comparing <strong>-15</strong> and <strong>-8</strong>:</p>
+            
+            <div class="number-line">
+                <p style="margin-bottom: 15px;">Look at the number line:</p>
+                <svg viewBox="0 0 500 100" class="number-line-svg">
+                    <line x1="50" y1="50" x2="450" y2="50" stroke="#34495e" stroke-width="3"/>
+                    
+                    <line x1="50" y1="40" x2="50" y2="60" stroke="#e74c3c" stroke-width="4"/>
+                    <text x="50" y="80" text-anchor="middle" font-size="18" fill="#e74c3c" font-weight="bold">-15</text>
+                    
+                    <line x1="250" y1="40" x2="250" y2="60" stroke="#e74c3c" stroke-width="4"/>
+                    <text x="250" y="80" text-anchor="middle" font-size="18" fill="#e74c3c" font-weight="bold">-8</text>
+                    
+                    <line x1="450" y1="40" x2="450" y2="60" stroke="#34495e" stroke-width="2"/>
+                    <text x="450" y="80" text-anchor="middle" font-size="16" fill="#34495e">0</text>
+                </svg>
+                <p style="margin-top: 15px;"><strong>-15 is to the LEFT of -8</strong></p>
+                <p><strong>So -15 &lt; -8</strong></p>
+            </div>
+
+            <button onclick="nextCard('q1-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q1 REMEDIATION 2 -->
+        <div class="card" id="q1-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Now you try with support!</h2>
+            <div class="question">
+                Compare: <strong>-20 ____ -30</strong>
+            </div>
+
+            <div class="example-box">
+                <p>Think: Which number is further LEFT on the number line?</p>
+                <p><strong>-30</strong> is further left, so it's smaller!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'A', true)">A) -20 &gt; -30</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'B', false)">B) -20 &lt; -30</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r2', 'C', false)">C) -20 = -30</button>
+            </div>
+            <div id="q1-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q1 REMEDIATION 3 -->
+        <div class="card" id="q1-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>On your own!</h2>
+            <div class="question">
+                Compare: <strong>-5 ____ -12</strong>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'A', true)">A) -5 &gt; -12</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'B', false)">B) -5 &lt; -12</button>
+                <button class="option-btn" onclick="checkAnswer('q1-r3', 'C', false)">C) -5 = -12</button>
+            </div>
+            <div id="q1-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 2 (Fill in Blank - Absolute Value) -->
+        <div class="card" id="q2">
+            <div class="concept-title">Concept 4: Question 2 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%;"></div>
+            </div>
+            <div class="question">
+                Find: <strong>|-42| = ?</strong>
+            </div>
+            <p>Type just the number (no symbols):</p>
+            <input type="text" id="q2-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q2', '42')">Submit Answer</button>
+            <div id="q2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 1 -->
+        <div class="card" id="q2-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Understanding absolute value</strong>
+            </div>
+            
+            <div class="comparison-box">
+                <p><strong>Absolute value = distance from zero</strong></p>
+                <div class="absolute-value">|-42| = 42</div>
+                <p style="margin-top: 15px;">Remove the negative sign!</p>
+                <p>-42 is 42 units away from zero.</p>
+            </div>
+
+            <button onclick="nextCard('q2-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q2 REMEDIATION 2 -->
+        <div class="card" id="q2-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with support</h2>
+            <div class="question">
+                Find: <strong>|-25| = ?</strong>
+            </div>
+
+            <div class="example-box">
+                <p>The absolute value removes the negative sign</p>
+                <p><strong>|-25| = 25</strong></p>
+            </div>
+
+            <input type="text" id="q2-r2-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q2-r2', '25')">Submit Answer</button>
+            <div id="q2-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q2 REMEDIATION 3 -->
+        <div class="card" id="q2-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Without help now!</h2>
+            <div class="question">
+                Find: <strong>|-88| = ?</strong>
+            </div>
+
+            <input type="text" id="q2-r3-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q2-r3', '88')">Submit Answer</button>
+            <div id="q2-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 3 (Multiple Choice - Comparison with absolute value) -->
+        <div class="card" id="q3">
+            <div class="concept-title">Concept 4: Question 3 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%;"></div>
+            </div>
+            <div class="question">
+                Compare: <strong>|-20| ____ 15</strong>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3', 'A', true)">A) |-20| &gt; 15</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'B', false)">B) |-20| &lt; 15</button>
+                <button class="option-btn" onclick="checkAnswer('q3', 'C', false)">C) |-20| = 15</button>
+            </div>
+            <div id="q3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 1 -->
+        <div class="card" id="q3-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Comparing with absolute value</strong>
+            </div>
+            
+            <div class="comparison-box">
+                <p><strong>Step 1:</strong> Find |-20|</p>
+                <div class="absolute-value">|-20| = 20</div>
+                <p><strong>Step 2:</strong> Compare 20 and 15</p>
+                <div class="comparison-large">20 &gt; 15</div>
+            </div>
+
+            <button onclick="nextCard('q3-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q3 REMEDIATION 2 -->
+        <div class="card" id="q3-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try with chart support</h2>
+            <div class="question">
+                Compare: <strong>|-30| ____ 25</strong>
+            </div>
+
+            <div class="example-box">
+                <p>Step 1: |-30| = 30</p>
+                <p>Step 2: Compare 30 and 25</p>
+                <p>30 is greater than 25!</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'A', true)">A) |-30| &gt; 25</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'B', false)">B) |-30| &lt; 25</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r2', 'C', false)">C) |-30| = 25</button>
+            </div>
+            <div id="q3-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q3 REMEDIATION 3 -->
+        <div class="card" id="q3-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>No chart - you've got this!</h2>
+            <div class="question">
+                Compare: <strong>|-8| ____ 10</strong>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'A', false)">A) |-8| &gt; 10</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'B', true)">B) |-8| &lt; 10</button>
+                <button class="option-btn" onclick="checkAnswer('q3-r3', 'C', false)">C) |-8| = 10</button>
+            </div>
+            <div id="q3-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 4 (Fill in Blank - Absolute value with operations inside) -->
+        <div class="card" id="q4">
+            <div class="concept-title">Concept 4: Question 4 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%;"></div>
+            </div>
+            <div class="question">
+                Find: <strong>|5 - 12| = ?</strong>
+            </div>
+            <p>Solve inside the absolute value first, then find absolute value:</p>
+            <input type="text" id="q4-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q4', '7')">Submit Answer</button>
+            <div id="q4-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 1 -->
+        <div class="card" id="q4-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Absolute value with operations inside</strong>
+            </div>
+            
+            <div class="comparison-box">
+                <p><strong>Step 1:</strong> Solve inside the bars</p>
+                <p>5 - 12 = -7</p>
+                <p style="margin-top: 15px;"><strong>Step 2:</strong> Find absolute value</p>
+                <div class="absolute-value">|-7| = 7</div>
+            </div>
+
+            <button onclick="nextCard('q4-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q4 REMEDIATION 2 -->
+        <div class="card" id="q4-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Try building this one</h2>
+            <div class="question">
+                Find: <strong>|-3 + 10| = ?</strong>
+            </div>
+
+            <div class="example-box">
+                <p>Step 1: -3 + 10 = 7</p>
+                <p>Step 2: |7| = 7</p>
+            </div>
+
+            <input type="text" id="q4-r2-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q4-r2', '7')">Submit Answer</button>
+            <div id="q4-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q4 REMEDIATION 3 -->
+        <div class="card" id="q4-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Final practice!</h2>
+            <div class="question">
+                Find: <strong>|8 - 15| = ?</strong>
+            </div>
+
+            <input type="text" id="q4-r3-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('q4-r3', '7')">Submit Answer</button>
+            <div id="q4-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- QUESTION 5 (Multiple Choice - Negative outside absolute value) -->
+        <div class="card" id="q5">
+            <div class="concept-title">Concept 4: Question 5 of 5</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+            <div class="question">
+                Find: <strong>-|10| = ?</strong>
+            </div>
+            <p>Watch out! There's a negative sign OUTSIDE the absolute value bars!</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5', 'A', false)">A) 10</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'B', true)">B) -10</button>
+                <button class="option-btn" onclick="checkAnswer('q5', 'C', false)">C) 0</button>
+            </div>
+            <div id="q5-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 1 -->
+        <div class="card" id="q5-r1">
+            <div class="concept-title">Let's Review Together</div>
+            <div class="remediation-note">
+                <strong>Negative sign OUTSIDE absolute value</strong>
+            </div>
+            
+            <div class="comparison-box">
+                <p><strong>Step 1:</strong> Find absolute value</p>
+                <div class="absolute-value">|10| = 10</div>
+                <p style="margin-top: 15px;"><strong>Step 2:</strong> Apply the negative sign outside</p>
+                <div class="comparison-large" style="color: #e74c3c;">-|10| = -10</div>
+                <p style="margin-top: 15px;"><em>The negative outside makes the whole answer negative!</em></p>
+            </div>
+
+            <button onclick="nextCard('q5-r2')">I understand - let me try another</button>
+        </div>
+
+        <!-- Q5 REMEDIATION 2 -->
+        <div class="card" id="q5-r2">
+            <div class="concept-title">Guided Practice</div>
+            <h2>Practice with outside negative</h2>
+            <div class="question">
+                Find: <strong>-|15| = ?</strong>
+            </div>
+
+            <div class="example-box">
+                <p>Step 1: |15| = 15</p>
+                <p>Step 2: Apply negative: -15</p>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'A', false)">A) 15</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'B', true)">B) -15</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r2', 'C', false)">C) 0</button>
+            </div>
+            <div id="q5-r2-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Q5 REMEDIATION 3 -->
+        <div class="card" id="q5-r3">
+            <div class="concept-title">Independent Practice</div>
+            <h2>Last one!</h2>
+            <div class="question">
+                Find: <strong>-|25| = ?</strong>
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'A', false)">A) 25</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'B', true)">B) -25</button>
+                <button class="option-btn" onclick="checkAnswer('q5-r3', 'C', false)">C) 0</button>
+            </div>
+            <div id="q5-r3-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- WAREHOUSE PROBLEMS -->
+
+        <!-- Warehouse A -->
+        <div class="card" id="warehouse-a">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Compare: <strong>-6 ____ 2</strong>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'A', false)">A) -6 &gt; 2</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'B', true)">B) -6 &lt; 2</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-a', 'C', false)">C) -6 = 2</button>
+            </div>
+            <div id="warehouse-a-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse B -->
+        <div class="card" id="warehouse-b">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Find: <strong>|-100| = ?</strong>
+            </div>
+            <input type="text" id="warehouse-b-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('warehouse-b', '100')">Submit Answer</button>
+            <div id="warehouse-b-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse C -->
+        <div class="card" id="warehouse-c">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Compare: <strong>|9| ____ |-9|</strong>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'A', false)">A) |9| &gt; |-9|</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'B', false)">B) |9| &lt; |-9|</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-c', 'C', true)">C) |9| = |-9|</button>
+            </div>
+            <div id="warehouse-c-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse D -->
+        <div class="card" id="warehouse-d">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Find: <strong>|20 - 35| = ?</strong>
+            </div>
+            <input type="text" id="warehouse-d-input" placeholder="Enter number">
+            <button onclick="checkTextAnswer('warehouse-d', '15')">Submit Answer</button>
+            <div id="warehouse-d-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- Warehouse E -->
+        <div class="card" id="warehouse-e">
+            <div class="concept-title">Bonus Practice</div>
+            <div class="question">
+                Find: <strong>-|7 + 3| = ?</strong>
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'A', false)">A) 10</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'B', true)">B) -10</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'C', false)">C) 4</button>
+                <button class="option-btn" onclick="checkAnswer('warehouse-e', 'D', false)">D) -4</button>
+            </div>
+            <div id="warehouse-e-feedback" class="feedback-area"></div>
+        </div>
+
+        <!-- COMPLETION SCREEN -->
+        <div class="card" id="completion">
+            <div class="completion-message">
+                <h1>🎉 Excellent Work, Linda! 🎉</h1>
+                <h2>You've completed Concept 4: Comparing Integers and Absolute Value!</h2>
+            </div>
+
+            <div class="stats-box" id="final-stats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+
+            <p style="font-size: 1.15em; margin: 25px 0;">You've mastered working with positive and negative numbers, comparison symbols, and absolute value - fundamental skills for all of algebra!</p>
+
+            <div class="example-box">
+                <h3 style="margin-bottom: 15px;">Next Step:</h3>
+                <p style="font-size: 1.1em;">Great job! Now go to Concepts 5-7 using the link I sent you.</p>
+                <p style="margin-top: 15px; font-size: 0.95em;"><em>(Or if you want to tell me you finished, click the button below!)</em></p>
+            </div>
+
+            <button onclick="tellBernard()" style="margin-right: 10px;">✉️ Tell Bernard I Finished!</button>
+            <button onclick="location.reload()">🔄 Review This Concept Again</button>
+        </div>
+
+    </div>
+
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    
+        // ========================================
+        // Firebase (Realtime Database) — URL-only config
+        // ========================================
+        firebase.initializeApp({ databaseURL: "https://high-desert-socrates-default-rtdb.firebaseio.com" });
+        const database = firebase.database();
+
+        // Compatibility helpers (match modular API names used below)
+        function ref(db, path) { return db.ref(path); }
+        function set(refObj, data) { return refObj.set(data); }
+        function update(refObj, data) { return refObj.update(data); }
+
+        // ========================================
+        // EmailJS
+        // ========================================
+        emailjs.init("B-4-8kwoZ57cJRsSj");
+        let __emailSent = false;
+        window.sendCompletionEmail = function() {
+            if (__emailSent) return;
+            __emailSent = true;
+
+            // Best-effort: pull sessionData + completion stats if available
+            const payload = {
+                to_email: "KEStudents@proton.me",
+                student: (typeof STUDENT !== "undefined") ? STUDENT : "unknown",
+                subject: (typeof SUBJECT !== "undefined") ? SUBJECT : "unknown",
+                cascade: (typeof CASCADE !== "undefined") ? CASCADE : "unknown",
+                session_id: (typeof sessionData !== "undefined") ? sessionData.sessionId : ("session-" + Date.now()),
+                completed_at: new Date().toISOString(),
+                main_correct: (typeof sessionData !== "undefined") ? sessionData.mainPathCorrect : "",
+                main_incorrect: (typeof sessionData !== "undefined") ? sessionData.mainPathIncorrect : "",
+                remediation_used: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.remediationUsed || []) : "[]",
+                warehouse_completed: (typeof sessionData !== "undefined") ? JSON.stringify(sessionData.warehouseCompleted || []) : "[]"
+            };
+
+            emailjs.send("service_nm36t4b", "template_rakwrep", payload)
+                .then(() => {
+                    // Optional: you can surface a tiny confirmation
+                    try {
+                        const btn = document.querySelector('button[onclick="sendCompletionEmail()"]');
+                        if (btn) {
+                            btn.textContent = "✅ Notified!";
+                            btn.disabled = true;
+                        }
+                    } catch (e) {}
+                })
+                .catch((err) => {
+                    console.error("EmailJS error:", err);
+                    // Allow retry if it failed
+                    __emailSent = false;
+                    alert("Email notification failed. Please try again.");
+                });
+        };
+    
+
+        // Firebase Configuration
+
+
+        // Student Configuration
+        const STUDENT = 'linda';
+        const SUBJECT = 'math';
+        const CASCADE = 'concept-4-integers-absolute-value';
+
+        // Session Data
+        let sessionData = {
+            student: STUDENT,
+            subject: SUBJECT,
+            cascade: CASCADE,
+            sessionId: 'session-' + Date.now(),
+            startTime: new Date().toISOString(),
+            mainPathCorrect: 0,
+            mainPathIncorrect: 0,
+            remediationUsed: [],
+            warehouseCompleted: [],
+            allAnswers: [],
+            correctStreak: 0,
+            completed: false
+        };
+
+        // Warehouse problem queue
+        const warehouseProblems = ['warehouse-a', 'warehouse-b', 'warehouse-c', 'warehouse-d', 'warehouse-e'];
+        let warehouseQueue = [];
+
+        // Save progress to Firebase
+        function saveProgress() {
+            const sessionRef = ref(database, `students/${STUDENT}/${SUBJECT}/${CASCADE}/${sessionData.sessionId}`);
+            update(sessionRef, {
+                ...sessionData,
+                lastUpdated: new Date().toISOString()
+            });
+        }
+
+        // Navigate to next card
+        window.nextCard = function(cardId) {
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.classList.add('active');
+            } else {
+                console.error('Card not found:', cardId);
+                document.getElementById('completion').classList.add('active');
+            }
+            window.scrollTo(0, 0);
+            saveProgress();
+        };
+
+        // Check multiple choice answer
+        window.checkAnswer = function(questionId, selectedAnswer, isCorrect) {
+            const answerRecord = {
+                question: questionId,
+                answer: selectedAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            const buttons = document.querySelectorAll(`#${questionId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.trim().startsWith(selectedAnswer + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+            });
+
+            let nextCardId = '';
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!",
+                        "We'll miss you at GOAL, but you're getting closer to graduation!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q1') {
+                    nextCardId = 'q2';
+                } else if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q3') {
+                    nextCardId = 'q4';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId === 'q5') {
+                    nextCardId = determineWarehouseStart();
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e67e22; color: white;">That\'s okay! Here\'s the correct answer.</div>';
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<div class="encouragement" style="background: #e74c3c; color: white;">Let\'s review this concept together!</div>';
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        // Check text input answer
+        window.checkTextAnswer = function(questionId, correctAnswer) {
+            const inputId = questionId + '-input';
+            const input = document.getElementById(inputId);
+            const userAnswer = input.value.trim();
+            
+            const isCorrect = userAnswer === correctAnswer || userAnswer === correctAnswer.replace('-', '');
+
+            const answerRecord = {
+                question: questionId,
+                answer: userAnswer,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            };
+            sessionData.allAnswers.push(answerRecord);
+
+            if (questionId.startsWith('q') && !questionId.includes('-r')) {
+                if (isCorrect) {
+                    sessionData.mainPathCorrect++;
+                    sessionData.correctStreak++;
+                } else {
+                    sessionData.mainPathIncorrect++;
+                    sessionData.correctStreak = 0;
+                    sessionData.remediationUsed.push(questionId);
+                }
+            } else if (questionId.startsWith('warehouse')) {
+                sessionData.warehouseCompleted.push(questionId);
+            }
+
+            input.disabled = true;
+            const feedbackDiv = document.getElementById(questionId + '-feedback');
+            
+            let nextCardId = '';
+            if (isCorrect) {
+                feedbackDiv.innerHTML = '<div class="encouragement">✓ Correct!</div>';
+                input.style.borderColor = '#27ae60';
+                
+                if ([4, 6, 10, 14].includes(sessionData.correctStreak)) {
+                    const messages = [
+                        "Great job, Linda!",
+                        "You're doing great, Linda!",
+                        "You're getting closer to graduation with every card, Linda!"
+                    ];
+                    const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                    feedbackDiv.innerHTML += `<div class="encouragement" style="margin-top: 10px;">${randomMsg}</div>`;
+                }
+                
+                if (questionId === 'q2') {
+                    nextCardId = 'q3';
+                } else if (questionId === 'q4') {
+                    nextCardId = 'q5';
+                } else if (questionId.includes('-r2')) {
+                    nextCardId = questionId.replace('-r2', '-r3');
+                } else if (questionId.includes('-r3')) {
+                    const qNum = parseInt(questionId.charAt(1));
+                    nextCardId = 'q' + (qNum + 1);
+                } else if (questionId.startsWith('warehouse')) {
+                    nextCardId = getNextWarehouse();
+                }
+                
+            } else {
+                input.style.borderColor = '#e74c3c';
+                
+                if (questionId.includes('-r')) {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e67e22; color: white;">The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    
+                    if (questionId.includes('-r1')) {
+                        nextCardId = questionId.replace('-r1', '-r2');
+                    } else if (questionId.includes('-r2')) {
+                        nextCardId = questionId.replace('-r2', '-r3');
+                    } else if (questionId.includes('-r3')) {
+                        const qNum = parseInt(questionId.charAt(1));
+                        nextCardId = 'q' + (qNum + 1);
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `<div class="encouragement" style="background: #e74c3c; color: white;">Let's review! The correct answer is: <strong style="color: white;">${correctAnswer}</strong></div>`;
+                    nextCardId = questionId + '-r1';
+                }
+            }
+
+            feedbackDiv.innerHTML += `<button onclick="nextCard('${nextCardId}')">Continue</button>`;
+            saveProgress();
+        };
+
+        function determineWarehouseStart() {
+            const score = sessionData.mainPathCorrect;
+            warehouseQueue = [...warehouseProblems];
+
+            if (score === 5) {
+                warehouseQueue = warehouseQueue.slice(0, 2);
+            } else if (score === 4) {
+                warehouseQueue = warehouseQueue.slice(0, 3);
+            } else {
+                warehouseQueue = warehouseQueue.slice(0, 5);
+            }
+
+            return warehouseQueue.length > 0 ? warehouseQueue[0] : 'completion';
+        }
+
+        function getNextWarehouse() {
+            const lastAnswer = sessionData.allAnswers[sessionData.allAnswers.length - 1];
+            const currentIndex = warehouseQueue.indexOf(lastAnswer.question);
+            
+            if (currentIndex >= 0 && currentIndex < warehouseQueue.length - 1) {
+                return warehouseQueue[currentIndex + 1];
+            } else {
+                return 'completion';
+            }
+        }
+
+        window.addEventListener('load', function() {
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'completion' && mutation.target.classList.contains('active')) {
+                        showCompletionStats();
+                    }
+                });
+            });
+
+            const completionCard = document.getElementById('completion');
+            if (completionCard) {
+                observer.observe(completionCard, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function showCompletionStats() {
+            sessionData.completed = true;
+            sessionData.endTime = new Date().toISOString();
+            
+            const totalQuestions = sessionData.mainPathCorrect + sessionData.mainPathIncorrect;
+            const percentage = Math.round((sessionData.mainPathCorrect / totalQuestions) * 100);
+            
+            const statsHTML = `
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.mainPathCorrect}/${totalQuestions}</div>
+                    <div class="stat-label">Questions Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${percentage}%</div>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.warehouseCompleted.length}</div>
+                    <div class="stat-label">Bonus Problems</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">${sessionData.remediationUsed.length}</div>
+                    <div class="stat-label">Reviews Needed</div>
+                </div>
+            `;
+            
+            document.getElementById('final-stats').innerHTML = statsHTML;
+            saveProgress();
+        }
+
+        window.tellBernard = function() {
+            const subject = encodeURIComponent('Linda Finished Concept 4: Integers & Absolute Value!');
+            const body = encodeURIComponent(`Hi Bernard,\n\nI just finished Concept 4: Comparing Integers and Absolute Value!\n\nMy score: ${sessionData.mainPathCorrect}/${sessionData.mainPathCorrect + sessionData.mainPathIncorrect}\n\nThanks,\nLinda`);
+            window.location.href = `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+        };
+
+        saveProgress();
+    
+
+        // Auto-notify once the completion stats are shown
+        (function() {
+            const _orig = window.showCompletionStats;
+            if (typeof _orig === "function") {
+                window.showCompletionStats = function() {
+                    const r = _orig.apply(this, arguments);
+                    try { window.sendCompletionEmail(); } catch (e) {}
+                    return r;
+                };
+            }
+        })();
+        
+    </script>
+</body>
+</html>
